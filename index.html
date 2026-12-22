@@ -1,0 +1,3000 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>エントランス｜レキクラ</title>
+  <link rel="icon" id="rkIcon">
+  <style>:root {
+  color-scheme: light;
+  --ink: #233c36;
+  --soft-ink: #52625b;
+  --line: #c9c7b7;
+  --paper: #f8f7f2;
+  --deep: #24493f;
+  --wood: #e3d7c4;
+  --focus: #98601d;
+  font: 16px/1.6 "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; }
+button, input { font: inherit; }
+button, a { touch-action: manipulation; }
+button, a[href] { cursor: pointer; }
+a { color: inherit; }
+button { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { position: fixed; top: 8px; left: 8px; z-index: 20; background: white; padding: 8px 18px; }
+.mast { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px clamp(18px,5vw,90px); border-bottom: 1px solid var(--line); background: #fcfbf6; }
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand img { max-width: min(260px,41vw); max-height: 54px; object-fit: contain; }
+.brand-mark { width: 36px; height: 38px; display: flex; align-items: end; gap: 3px; border-bottom: 3px solid var(--deep); padding-bottom: 3px; }
+.brand-mark i { flex: 1; height: 66%; border: 2px solid var(--deep); border-radius: 10px 10px 0 0; }
+.brand-mark i:nth-child(2) { height: 96%; }
+.brand-text { display: grid; line-height: 1.3; }
+.brand-text b { font-size: 24px; letter-spacing: .09em; }
+.brand-text small { font-size: 10px; letter-spacing: .06em; }
+.mast nav, .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.control, .close { background: transparent; border: 1px solid var(--line); }
+.control { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 7px 15px; border-radius: 6px; font-size: 13px; font-weight: 650; text-decoration: none; }
+.control:hover, .close:hover, .action.subtle:hover { background: #ecebe1; }
+
+main { width: min(1280px,100%); margin: 0 auto; padding: clamp(24px,4vw,58px) clamp(18px,5vw,82px) 92px; flex: 1; }
+main:focus { outline: 0; }
+.stage { position: relative; }
+.arrival { position: absolute; inset: 0; display: flex; overflow: hidden; pointer-events: none; }
+.arrival > div { flex: 1; background: linear-gradient(to right,#e4dac7,#faf8ef); border: 1px solid #c9c1b0; }
+.arrival > div + div { background: linear-gradient(to left,#e4dac7,#faf8ef); }
+.item-link { scroll-margin-block: 20px 94px; }
+.heading { margin-bottom: 22px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(28px,3.15vw,46px); letter-spacing: .015em; line-height: 1.35; }
+.heading p, .notice p, .item-panel > p { color: var(--soft-ink); margin-top: 8px; }
+.enter, .text-link { color: var(--deep); text-underline-offset: .25em; font-weight: 650; }
+footer { position: fixed; bottom: 0; inset-inline: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px clamp(18px,5vw,90px) max(11px,env(safe-area-inset-bottom)); background: #f9f8f2f5; border-top: 1px solid var(--line); }
+.location { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--soft-ink); }
+.location strong { font-size: 14px; color: var(--ink); }
+.pin { width: 10px; height: 10px; border-radius: 50%; background: #507566; box-shadow: 0 0 0 3px #dce6dc; margin-right: 4px; }
+.nav-trigger, .action, .enter { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; border: 1px solid var(--deep); border-radius: 6px; background: var(--deep); color: white; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 650; }
+.nav-trigger { border-radius: 30px; padding-inline: 22px; }
+.nav-trigger:disabled { opacity: .5; }
+.nav-icon { font: 16px/1 sans-serif; }
+.action:hover, .enter:hover, .nav-trigger:hover { background: #375d50; }
+.action.subtle { color: var(--ink); background: transparent; border-color: var(--line); }
+.room-panel, .notice, .item-panel { background: #fdfcf8; border: 1px solid var(--line); border-radius: 10px; padding: clamp(22px,4vw,52px); }
+.room-panel { border-top: 5px solid #9eac94; }
+main[data-room="cinema"] .room-panel { border-top-color: #997440; }
+main[data-room="aquarium"] .room-panel { border-top-color: #5a9296; }
+main[data-room="library"] .room-panel { border-top-color: #a48661; }
+.room-sign { font: 500 clamp(30px,5vw,64px)/1.2 "Segoe UI",sans-serif; color: #536358; margin-bottom: 26px; }
+.room-panel h2, .item-panel h2 { font-size: 18px; }
+.empty, .fine, .credit { font-size: 13px; color: var(--soft-ink); margin-top: 8px; }
+.item-list { display: grid; gap: 6px; margin: 12px 0; }
+.item-link { display: block; padding: 10px; border-radius: 4px; background: #eeefe6; }
+.item-panel :is(video,iframe,img) { display: block; width: 100%; margin-block: 16px; border: 0; }
+.item-panel video { max-height: 65svh; background: #191b19; }
+.item-panel iframe { height: 65svh; }
+.item-panel > .action { margin-top: 16px; }
+.actions { margin-top: 20px; }
+.wait { padding: 26px 0; }
+dialog { color: var(--ink); width: min(430px,calc(100% - 32px)); padding: 22px; max-height: 85svh; border: 1px solid #fff; border-radius: 12px; background: #f6f6ecf2; backdrop-filter: blur(16px); box-shadow: 0 18px 80px #102b2436; }
+dialog::backdrop { background: #25392f54; }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; }
+.dialog-head h2 { font-size: 22px; }
+.close { border-radius: 50%; width: 44px; height: 44px; line-height: 1; font-size: 23px; }
+#dialog-body > .action { margin: 16px 7px 0 0; }
+.nav-row, .setting-row { width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 4px; min-height: 46px; border: 0; border-bottom: 1px solid var(--line); background: transparent; }
+button.nav-row:hover { background: #e8ede2; }
+.nav-row small, .setting-row small { font-size: 12px; color: var(--soft-ink); }
+.nav-row button, .nav-row span { font-weight: 600; }
+.setting-row span { display: grid; }
+.setting-row input { appearance: none; width: 44px; height: 26px; border-radius: 16px; border: 1px solid #7d867c; background: #a1a69a; position: relative; cursor: pointer; }
+.setting-row input:before { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; background: white; border-radius: 50%; }
+.setting-row input:checked { background: var(--deep); }
+.setting-row input:checked:before { left: 21px; }
+.feedback { color: var(--deep); font-size: 12px; }
+
+@media (min-width: 681px) and (max-height: 810px) {
+  main { padding-top: clamp(18px,3.4vh,32px); padding-bottom: 78px; }
+
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  .mast { min-height: 72px; padding: 12px 15px; }
+  .brand { gap: 7px; } .brand-mark { width: 24px; height: 29px; gap: 2px; }
+  .brand-text b { font-size: 19px; } .brand-text small { font-size: 8px; }
+  .control { padding: 7px 9px; gap: 5px; min-height: 44px; }
+  .mast nav { gap: 4px; }
+
+  .location { gap: 6px; }
+}
+@media (max-width: 370px) { .control .ico { display: none; } }
+@media (max-height: 480px) and (orientation: landscape) {
+  .mast { min-height: 52px; padding-block: 5px; } main { padding-top: 12px; }
+  footer { padding-block: 3px; }
+}
+@media (forced-colors: active) {
+  .setting-row input { appearance: auto; }
+  .setting-row input:before { display: none; }
+}
+</style>
+  <style>/* Controls share the logo's indigo. The building is the navigation surface. */
+:root { --blue:#0f2b62; --deep:#112d61; --ink:#142e5d; --soft-ink:#46546c; --focus:#e88916;
+  --gutter:clamp(12px,1.55vw,34px); --bottom:max(var(--gutter),env(safe-area-inset-bottom)); }
+[hidden] {display:none!important}
+.mast, footer { z-index:5 }
+.mast nav { flex-wrap:nowrap }
+.mast .brand img {width:clamp(154px,15vw,240px);max-height:none;max-width:43vw}
+.control, .desk, .nav-trigger, .pan, .lobby-tip, .lobby-help, dialog {
+  box-shadow:0 5px 20px #21395d19,0 1px 4px #2f314212;
+  backdrop-filter:blur(18px) saturate(1.16);
+  -webkit-backdrop-filter:blur(18px) saturate(1.16);
+}
+.control, .desk, .pan, .lobby-help {background:#fffffff0;color:var(--ink);border:1px solid #ffffffef;border-radius:50px}
+.control,.desk,.nav-trigger {display:inline-flex;align-items:center;gap:9px;justify-content:center;min-height:46px;padding:0 19px;font-weight:700;font-size:14px;letter-spacing:.05em}
+.control:hover,.pan:hover,.desk:hover {background:#fff;color:var(--blue);box-shadow:0 3px 16px #18337430}
+.mast .brand {padding:12px 18px;border-radius:20px;background:transparent}
+.mast .brand:has(img) {line-height:0}
+.nav-trigger {background:var(--blue);color:#fff;border:1px solid #ffffff5c;padding:0 26px;min-height:54px;font-size:16px;gap:12px;box-shadow:0 6px 22px #1a206a45}
+.nav-trigger:hover,.enter:hover,.action:not(.subtle):hover {background:#222468}
+.nav-trigger:active,.control:active,.desk:active {transform:scale(.97)}
+.control svg,.nav-trigger svg {width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav-trigger svg {width:24px;height:24px}
+.desk:before {content:'i';border:1.8px solid currentColor;width:17px;height:17px;line-height:17px;font:bold 15px/17px Georgia;border-radius:50%}
+dialog {color:var(--ink);background:#f9fbfff2;padding:24px 28px 28px;border-radius:26px;box-shadow:0 16px 75px #18203940;}
+dialog::backdrop {background:#16274c48;backdrop-filter:blur(3px)}
+.dialog-head {padding-bottom:8px}
+.dialog-head h2 {font-size:21px;letter-spacing:.05em}
+:is(.nav-row,.setting-row) {border-color:#21388b21;padding:12px 6px}
+.nav-row small {color:var(--blue);font-size:14px;font-weight:700}
+.nav-row.muted {color:#5b6478}
+.nav-row.muted small {font-size:12px;color:#5a6478}
+.nav-row[aria-current] {color:var(--blue);font-weight:bold}
+button.nav-row:hover, .close:hover,.action.subtle:hover {background:#e4ebfa}
+.close,.action.subtle {border-color:#23346c33}
+.action,.enter {border-radius:24px}
+.setting-row input:checked {background:var(--blue)}
+.nav-row>span {display:flex;align-items:center;gap:14px}
+.nav-row>span:before {content:attr(data-floor);font:700 13px/1.2 'Segoe UI',sans-serif;letter-spacing:.05em;color:var(--blue);background:#e1e7fc;border-radius:8px;padding:6px 8px}
+.nav-row.muted:not([aria-current])>span:before {background:#e8e9f1;color:#68708a}
+body:has(.atrium,.lobby-loading) {overflow:hidden;background:#f6f4ed}
+body:has(.atrium,.lobby-loading) :is(.mast,footer) {
+  position:fixed;inset-inline:0;background:none;border:none;min-height:0;pointer-events:none;
+  padding:0 var(--gutter);align-items:flex-start;
+}
+body:has(.atrium,.lobby-loading) .mast {top:max(var(--gutter),env(safe-area-inset-top))}
+body:has(.atrium,.lobby-loading) footer {bottom:var(--bottom);justify-content:flex-end}
+body:has(.atrium,.lobby-loading) .location {display:none}
+body:has(.atrium,.lobby-loading) :is(.mast,footer) :is(a,button) {pointer-events:auto}
+main:has(.atrium,.lobby-loading) {width:100%;max-width:none;padding:0;height:100dvh;flex:none}
+.stage:has(.atrium,.lobby-loading) {height:100%;overflow:hidden}
+.lobby-loading {display:grid;place-items:center;height:100%;font-weight:600;color:var(--blue)}
+.atrium {position:absolute;inset:0;background:linear-gradient(#c4dcf6,#f4e7d5 53%,#efc697);isolation:isolate}
+.panorama {position:absolute;inset:0;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none}
+.hall {position:relative;top:50%;transform:translateY(-50%);width:100%;height:56.28vw;margin:auto}
+.hall.tall {height:100vw}
+.interior {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.portal {position:absolute;display:block;text-decoration:none;outline:none;-webkit-tap-highlight-color:transparent}
+.lobby-frame,.lobby-frame svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.lobby-frame path {fill:none;stroke:#fffbe7;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px #ffce73) drop-shadow(0 0 7px #ffc248);opacity:0;transition:opacity .14s ease}
+.portal:is([data-selected],:focus-visible) path {opacity:1}
+.portal:focus-visible{outline:3px dashed white;outline-offset:2px;border-radius:12px;box-shadow:0 0 0 2px var(--blue)}
+.desk,.lobby-help,.lobby-tip,.pan {position:absolute}
+.desk {left:var(--gutter);bottom:var(--bottom)}
+.lobby-help {padding:11px 22px;bottom:var(--bottom);left:50%;transform:translateX(-50%);font-size:14px;font-weight:600;white-space:nowrap;background:#ffffffd4;letter-spacing:.04em;pointer-events:none}
+.lobby-tip {padding:17px 22px;left:var(--x,50%);top:var(--y,10%);transform:translateX(-50%);
+  background:#fffffff5;border:1px solid #fffe;border-radius:20px;width:min(316px,calc(100% - 28px));color:var(--ink);pointer-events:none}
+.lobby-tip b {font-size:18px;letter-spacing:.04em;color:var(--blue)}
+.lobby-tip p {font-size:14px;margin-top:5px;line-height:1.65}
+.lobby-tip:not(.touch):after {content:'';position:absolute;width:15px;height:15px;bottom:-8px;left:calc(50% - 8px + var(--tail,0px));background:white;transform:rotate(45deg)}
+.lobby-tip.touch {pointer-events:auto;left:50%;top:auto;bottom:calc(var(--bottom) + 65px);max-height:calc(100% - 110px);overflow:auto}
+.dismiss {position:absolute;right:4px;top:5px;border:0;background:none;font-size:22px;width:44px;height:44px}
+.lobby-tip .enter {margin-top:13px;width:100%;font-size:15px}
+.enter:after {content:'›';font-size:20px;line-height:1}
+.pan {width:44px;height:44px;top:36%;padding:0;font:32px/.9 Arial;color:var(--blue);background:#ffffffe6}
+.pan.prev {left:12px}.pan.next {right:12px}
+.departing :is(.lobby-tip,.desk,.pan,.lobby-help) {visibility:hidden}
+.departing .panorama {pointer-events:none}
+.arrival {z-index:4}
+.arrival>div,.arrival>div+div {position:relative;background:linear-gradient(125deg,#ffffffa6,transparent 55%),linear-gradient(160deg,#bed5e3bd,#fff8e5ca);border:6px solid #e3b98d;box-shadow:inset 0 0 0 2px #fff9ed,0 0 32px #4837252b;backdrop-filter:blur(18px)}
+.arrival>div:after {content:'';position:absolute;width:clamp(9px,1vw,18px);height:20%;top:44%;right:4%;border-radius:20px;background:linear-gradient(90deg,#966d45,#ffefb7,#ad7343);box-shadow:3px 6px 8px #78543545}
+.arrival>div+div:after {left:4%}
+.art-error .hall {display:none}
+[data-motion=off] .lobby-frame {transition:none}
+@media (orientation:portrait) {
+ .hall.tall {width:max(100dvh,222vw);height:max(100dvh,222vw)}
+ .lobby-help {bottom:calc(var(--bottom) + 67px);font-size:13px;padding:9px 16px}
+ .lobby-tip:not(.touch) {left:50%;top:20%}
+ .lobby-tip:not(.touch):after {display:none}
+ .lobby-tip.touch {width:min(400px,calc(100% - 26px));padding:15px 19px}
+}
+@media (max-width:740px),(max-height:520px) {
+ .mast .brand {padding:9px 12px;border-radius:14px}
+ .mast .brand img {width:min(38vw,155px)}
+ .mast nav {gap:7px}
+ .control {padding:0 12px;min-height:44px;font-size:13px}
+ .nav-trigger,.desk {font-size:14px;min-height:46px;padding:0 16px}
+ .nav-trigger svg {width:21px}
+ .lobby-help {font-size:12px}
+ dialog {padding:16px 19px}
+}
+@media(max-width:590px),(max-height:530px){
+ .control {width:44px;height:44px;font-size:0;gap:0;padding:0}
+}
+@media(max-height:530px) and (orientation:landscape) {
+ :root {--gutter:10px}
+ .lobby-help {display:none}
+ .lobby-tip:not(.touch) {left:50%;top:4px;padding:7px 14px}
+ .lobby-tip:not(.touch):after {display:none}
+ .lobby-tip.touch {bottom:10px;padding:12px 18px;max-height:calc(100% - 20px)}
+ .lobby-tip p {font-size:13px;margin-top:2px}
+ .lobby-tip b {font-size:16px}
+ .lobby-tip .enter {margin-top:6px}
+}
+@media (min-aspect-ratio:245/100) {
+ .atrium {background:linear-gradient(135deg,#c2dcf0,#fbecdb)}
+}
+@media (forced-colors:active) {
+ .portal {outline:2px solid LinkText}
+ .portal:after {content:attr(aria-label);background:Canvas;color:LinkText}
+}
+
+@media(max-height:530px) and (orientation:landscape){
+ .lobby-tip.touch {top:7px;bottom:auto;width:min(340px,calc(100% - 216px));padding:7px 13px;max-height:calc(100% - 14px)}
+ .lobby-tip.touch .enter {min-height:40px;padding:5px 12px;font-size:14px}
+ .lobby-tip.touch b {font-size:15px}
+ .lobby-tip.touch p {line-height:1.45;font-size:12px}
+ .lobby-tip.touch .dismiss {top:0}
+}
+@media (min-aspect-ratio: 3/5) and (orientation: portrait) {
+ .hall.tall {width: min(222vw,162dvh);height:min(222vw,162dvh)}
+}
+@media(max-width:520px) and (orientation:landscape){
+ .lobby-tip.touch {width:calc(100% - 30px);top:60px}
+}
+@media (min-aspect-ratio:2/1) {
+ .lobby-help {display:none}
+}
+.portal, .lobby-frame { -webkit-tap-highlight-color:transparent }
+@media(hover:none){.control:hover,.desk:hover,.pan:hover{background:#fffffff0}}
+
+
+
+/* Reference interface and scale */
+body:has(.atrium) .mast {top:max(1.35vw,12px,env(safe-area-inset-top))}
+.mast .brand:has(img) {padding:0;overflow:hidden;border-radius:clamp(11px,1.24vw,24px);background:transparent}
+.mast .brand img {display:block;width:clamp(145px,13.35vw,255px);max-width:41vw;height:auto}
+.mast nav {gap:clamp(7px,.66vw,14px);padding-top:.4vw}
+.control,.nav-trigger {color:#0c295c;font-family:"Yu Gothic","Meiryo",sans-serif;letter-spacing:.02em;line-height:1;font-weight:800;white-space:nowrap;box-shadow:0 4px 12px #4d270c3d}
+.control {padding:0 clamp(14px,1.15vw,22px);height:clamp(44px,3vw,62px);font-size:clamp(15px,1.35vw,25px);background:#fff9eef5;border:none;border-radius:clamp(15px,1.26vw,26px)}
+.control svg {height:1.2em;width:1.2em}
+.nav-trigger {font-size:clamp(17px,1.55vw,30px);min-height:clamp(48px,3.5vw,69px);padding:0 clamp(20px,1.6vw,34px);color:#fffdf6;background:#102961fa;gap:.6em;border:1px solid #fff7ecce;border-radius:clamp(16px,1.24vw,24px)}
+.nav-trigger svg{width:1.16em;height:1.16em}
+body:has(.atrium) footer{bottom:max(1.8vw,14px,env(safe-area-inset-bottom))}
+.lobby-help{display:none}
+.art-error .lobby-help:not([hidden]){display:block;bottom:37%}
+.pan{top:37%;color:#103168;background:#fff9eeda}
+.lobby-tip,dialog{background:#fffaf1e8;border:1px solid #fffdfbda;backdrop-filter:blur(24px) saturate(1.2)}
+.lobby-tip:not(.touch):after{background:#fffaf1}
+.nav-row>span:before {background:#e3eaf4}
+.nav-row[aria-current]>span:before {color:#fff;background:var(--blue)}
+.nav-row[aria-current] small{color:#965300}
+[data-motion=off] .lobby-frame path{transition:none}
+@media (max-width:740px),(max-height:520px){
+ .control{font-size:14px;min-height:42px;height:42px;padding-inline:12px}
+ .mast .brand img{width:min(38vw,146px)}
+ .mast nav {padding-top:0}
+ .nav-trigger{min-height:45px;font-size:15px;padding-inline:17px}
+}
+@media (max-width:600px),(max-height:480px){
+ .control{font-size:0;padding:0;gap:0;width:44px}
+ .control svg{width:21px;height:21px}
+}
+@media (orientation:portrait){
+ .lobby-help:not([hidden]){display:block;pointer-events:none;max-width:55vw;white-space:normal;line-height:1.5;padding:9px 12px;font-size:12px;left:var(--gutter);bottom:var(--bottom);transform:none;background:#fff9eada;border:none}
+ .lobby-tip:not(.touch){top:16%}
+ .pan{top:33%}
+}
+@media (max-height:525px) and (orientation:landscape){
+ .lobby-tip.touch{bottom:auto;top:8px;padding:8px 14px;width:min(330px,50vw)}
+ .lobby-tip.touch p{font-size:12px}
+ .lobby-tip.touch b{font-size:14px}
+ .lobby-tip.touch .enter{min-height:36px;padding-block:4px}
+ .lobby-tip.touch .dismiss{top:0}
+ .mast .brand img{width:112px}
+}
+
+.approach{display:block;object-fit:cover;object-position:center;z-index:1;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.departing .portal{visibility:hidden}
+body:has(.departing) :is(.mast,footer){opacity:0;transition:opacity .17s ease;visibility:hidden}
+@media(max-width:360px) and (orientation:portrait){
+  .lobby-help:not([hidden]){max-width:48vw;padding:7px 9px;font-size:11px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .control{width:44px;padding:0;gap:0;font-size:0}.control svg{width:21px;height:21px}
+}
+
+/* Harbour atrium. Keep the sightline to the bay unobstructed. */
+.atrium {background:#14191c}
+.atrium:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,#10191f20 100%);z-index:-1}
+.panorama{z-index:-2}
+.lobby-frame path{stroke-width:1.7;stroke:#fff2c7;filter:drop-shadow(0 0 3px #ffbe5c) drop-shadow(0 0 8px #edaa4f)}
+.mast .brand:has(img){
+  padding:10px 14px;border-radius:12px;
+  background:transparent;border:0;
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;
+}
+.mast .brand img{opacity:1;filter:drop-shadow(0 0 1px #ffffffd9);width:clamp(166px,13.5vw,224px);max-width:42vw;height:auto;max-height:none}
+.mast nav{padding-top:1px;gap:9px}
+.control,.nav-trigger,.pan,.lobby-tip,.lobby-help:not([hidden]){
+  border:1px solid #fff5df60;color:#fffaf1;background:#0a1a25bd;border-radius:10px;
+  box-shadow:0 5px 16px #00111a36,inset 0 1px #ffffff0e;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)
+}
+.control:hover,.nav-trigger:hover,.pan:hover{background:#162e3eee;color:#ffdfae;border-color:#ffdaa999}
+.control,.nav-trigger{font-weight:600;letter-spacing:.06em}
+.control svg,.nav-trigger svg{stroke-width:1.8}
+.nav-trigger{font-size:clamp(15px,1.1vw,20px);min-height:50px;gap:.78em;padding-inline:22px;background:#0b2233e8}
+.nav-trigger svg{width:1.28em;height:1.28em;color:#f4d8a6}
+.lobby-tip{border-left:3px solid #dec495;letter-spacing:.024em}
+.lobby-tip b{color:#ffecd1;letter-spacing:.1em;font-weight:600}
+.lobby-tip p{color:#fff;line-height:1.72}
+.lobby-tip:not(.touch):after{display:none}
+.lobby-tip .dismiss{color:white}
+.lobby-tip .enter{color:#142c3a;background:#f3dfbf;border:0;border-radius:6px}
+.lobby-tip .enter:hover{background:white}
+.pan{border-radius:50%;background:#132328a6}
+@media(min-width:601px) and (min-height:531px){
+ .control{font-size:clamp(14px,1vw,18px);min-height:43px;height:auto;padding:0 17px;gap:.65em}
+}
+@media(max-width:600px),(max-height:530px){
+ .nav-trigger{min-height:44px;padding:0 15px;font-size:14px}
+ .mast .brand img{width:min(42vw,158px)}
+ .mast .brand:has(img){padding:8px 10px;border-radius:9px}
+ .control svg{width:19px;height:19px}
+}
+@media(orientation:portrait){
+ .lobby-help:not([hidden]){background:#0c1c26cf;border:1px solid #ffffff50;color:#fff;font-size:11px;padding:8px 10px;max-width:calc(100vw - 171px)}
+}
+@media(prefers-reduced-motion:reduce){.lobby-frame path{transition:none}}
+
+
+/* Rows 664–1047 of the 2304 x 1296 camera. Fade the outer stationary pixels. */
+.visitors{position:absolute;pointer-events:none;left:0;top:51.234568%;width:100%;height:29.62963%;
+ mask-image:linear-gradient(transparent,#000 12%,#000 96%,transparent);
+ -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 96%,transparent)}
+.tall .visitors{top:50.694444%;height:16.666667%}
+.visitors>*{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.visitors video{opacity:0}
+.visitors.running video{opacity:1}
+.visitors.running img{visibility:hidden}
+.skywalk{opacity:.91;position:absolute;pointer-events:none;left:22.5%;width:55%;top:26.09661%;height:12.88173%}
+.tall .skywalk{top:36.5625%;height:7.25%}
+.departing .skywalk,.departing .visitors{opacity:0;transition:opacity .13s ease}
+
+</style>
+  <style>body:has(:is(#main[data-room="cinema"],#main[data-room="library"],#main[data-room="museum"],#main[data-room="aquarium"])) {background:#070609;overflow:hidden}
+body:has(:is(#main[data-room="cinema"],#main[data-room="library"],#main[data-room="museum"],#main[data-room="aquarium"])) :is(.mast,footer) {
+  position:fixed;inset-inline:0;background:none;border:0;min-height:0;pointer-events:none;
+  padding:0 var(--gutter);align-items:flex-start;
+}
+body:has(:is(#main[data-room="cinema"],#main[data-room="library"],#main[data-room="museum"],#main[data-room="aquarium"])) :is(.mast,footer) :is(a,button) {pointer-events:auto}
+body:has(:is(#main[data-room="cinema"],#main[data-room="library"],#main[data-room="museum"],#main[data-room="aquarium"])) .mast {top:max(var(--gutter),env(safe-area-inset-top))}
+body:has(:is(#main[data-room="cinema"],#main[data-room="library"],#main[data-room="museum"],#main[data-room="aquarium"])) .brand img {filter:drop-shadow(0 0 1px white) drop-shadow(0 0 5px #fff1ca8c)}
+body:has(:is(#main[data-room="cinema"],#main[data-room="library"],#main[data-room="museum"],#main[data-room="aquarium"])) footer {bottom:var(--bottom);justify-content:flex-end}
+body:has(:is(#main[data-room="cinema"],#main[data-room="library"],#main[data-room="museum"],#main[data-room="aquarium"])) .location, body:has(.screening) :is(.mast,footer){display:none}
+:is(#main[data-room="cinema"],#main[data-room="library"],#main[data-room="museum"],#main[data-room="aquarium"]) {width:100%;max-width:none;padding:0;height:100dvh;flex:none;color:#fff5e5}
+:is(#main[data-room="cinema"],#main[data-room="library"],#main[data-room="museum"],#main[data-room="aquarium"]) .stage {height:100%;overflow:hidden}
+:is(#main[data-room="cinema"],#main[data-room="library"],#main[data-room="museum"],#main[data-room="aquarium"]) .wait {color:#eed4b5;display:grid;place-items:center;height:100%;margin:0}
+:is(#main[data-room="cinema"],#main[data-room="library"],#main[data-room="museum"],#main[data-room="aquarium"]) .notice {background:white;color:var(--ink);margin:15vh auto;width:min(92vw,540px)}
+</style>
+<style>.cinema,.cinema-camera,.cinema-backdrop,.walk-in,.screening {position:absolute;inset:0;overflow:hidden}
+.cinema {background:#08080b;isolation:isolate;--focus:#fff5c7}
+.cinema-camera {overflow:visible;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.cinema-set {position:absolute;aspect-ratio:92/78}
+.cinema-backdrop,.film-print,.auditorium-bg {display:block;width:100%;height:100%}
+.cinema-backdrop {mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.cinema-set:after {content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(transparent 12%,transparent 80%,#08080b),linear-gradient(#08080b,transparent 16%)}
+.cinema:after {content:'';position:absolute;pointer-events:none;inset:0;background:linear-gradient(#0806147d,transparent 15%,transparent 80%,#08050b8a);z-index:1}
+.cinema-room {--tint:#81eeff}
+.room-1 {--tint:#ff8869}
+.door-hit,.print-hit {display:block;position:absolute;padding:0;border:0;background:none;outline-offset:5px;touch-action:pan-y pinch-zoom}
+.door-hit {perspective:55vh}
+.door-leaf,.door-texture {position:absolute;display:block;pointer-events:none;max-width:none}
+.door-leaf {inset:0;transform-origin:right center;overflow:hidden;backface-visibility:hidden;visibility:hidden}
+.door-hit.opening {background:radial-gradient(ellipse at 50% 44%,#463b3570,transparent 45%),#020207}
+.opening .door-leaf {visibility:visible}
+.door-hit:before {content:'';position:absolute;inset:-3% -7% 0;border-radius:10% 10% 0 0;opacity:.12;box-shadow:0 0 16px 3px var(--tint),inset 0 0 28px var(--tint);pointer-events:none}
+.print-hit {isolation:isolate}
+.film-print {pointer-events:none;opacity:1;box-shadow:0 0 0 1px #ffe5ba;filter:brightness(1.05) saturate(.92)}
+.cinema-room.lit .door-hit:before {opacity:.56}
+.cinema.departing .door-hit:before {opacity:0}
+.walk-in {background:#030307;opacity:0;pointer-events:none;z-index:6}
+.film-switch {display:flex;gap:3px;align-items:center;position:absolute;left:var(--gutter);bottom:var(--bottom);z-index:3;border:1px solid #ffffff54;border-radius:10px;background:#08111dcf;padding:2px}
+.screen-select {border:none;background:none;color:#ece4da;border-radius:7px;height:40px;font:600 clamp(12px,2.8vw,15px) Arial,sans-serif;letter-spacing:.045em;padding:0 clamp(7px,1.85vw,18px)}
+.screen-select[aria-pressed=true] {color:#08111c;background:#90ebfb}
+.screen-select+button[aria-pressed=true] {background:#ff9679}
+.screening {display:grid;place-items:center;background:#030305}
+.auditorium {position:relative;width:min(100vw,177.77778dvh);aspect-ratio:16/9}
+.auditorium-bg {position:absolute;inset:0}
+.projector {position:absolute;left:13.1%;top:9.93%;height:73.8%;width:73.8%;background:#000;display:block;object-fit:contain;box-shadow:0 0 38px #ffe9d825}
+.film-bar {position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(10px,env(safe-area-inset-top),1.2vw) var(--gutter);background:linear-gradient(#040205bd,transparent)}
+.film-bar h1 {font-size:clamp(15px,1.35vw,23px);font-weight:500;letter-spacing:.06em;text-shadow:0 1px 5px black}
+.film-bar span {font-size:14px;letter-spacing:.15em;color:#edcd99;min-width:120px;text-align:right}
+.projection-note {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fffbef;color:#14243d;border-radius:15px;max-width:calc(100% - 26px);width:max-content;padding:18px 21px}
+.projection-note p{max-width:380px;margin-bottom:12px}
+.projection-note button+button {margin-left:8px}
+@media(max-aspect-ratio: 12/10) {
+ .auditorium{width:133vw;position:absolute}
+}
+@media(max-width:740px),(max-height:610px) {
+ .film-bar span {display:none}
+ .film-bar .control {min-width:0;width:auto;font-size:14px;padding:0 12px;flex-shrink:0;min-height:40px;height:40px}
+ .film-bar h1 {letter-spacing:0}
+}
+@media(max-width:360px) {
+ body:has(.cinema) .nav-trigger{font-size:13px;gap:5px;padding-inline:10px}
+ .screen-select{padding-inline:5px;letter-spacing:0}
+}
+@media(max-height:545px) and (orientation:landscape) {
+ .film-bar {padding:3px 8px}
+ .film-bar .control{height:34px;min-height:34px}
+ .film-bar h1{font-size:13px}
+}
+@keyframes glow {from{opacity:.09}to{opacity:.23}}
+html[data-motion=on] .cinema:not(.departing) .cinema-room:not(.lit) .door-hit:before {animation:glow 3s ease-in-out infinite alternate}
+html[data-motion=on] .cinema .room-1 .door-hit:before {animation-delay:-2s}
+html[data-motion=on] .cinema.single:not(.departing) .cinema-set {transition:left .36s cubic-bezier(.26,.71,.29,1)}
+
+.mobile-marquee {display:none;pointer-events:none;position:absolute;clip-path:inset(26.05% 0 68.50%)}
+.single .mobile-marquee {display:block}
+.single.departing .mobile-marquee {opacity:0;transition:opacity .35s}
+.cinema.single .film-switch{gap:1px}
+body:has(.cinema) .brand img{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff7dd)}
+/* Visitors share the same world coordinates as the wall and the doors. */
+.guest {position:absolute;transform:translate(-50%,-96%);pointer-events:none;user-select:none;z-index:1}
+.guest:before,.guest:after {content:"";position:absolute;left:20%;width:60%;height:6%;bottom:1.2%;background:radial-gradient(ellipse,#070410cd 8%,#08031069 38%,transparent 70%);transform:rotate(-3deg)}
+.guest:after {width:104%;left:-2%;height:10%;bottom:-1.5%;opacity:.65}
+.guest canvas{display:block;position:relative;z-index:1;width:100%;height:auto;filter:drop-shadow(1px 3px 3px #170d0d47);-webkit-box-reflect:below -1% linear-gradient(transparent 83%,#0002)}
+.viewer{width:12.2%;top:72.3%}
+.passer{width:var(--walker-width);top:var(--walker-feet);filter:brightness(.91);z-index:2}
+.cinema.departing .guest{opacity:0}
+html[data-motion=on] .guest {transition:opacity .13s}
+/* The print and its reading face share one frame. Its gold rim stays above the foreground visitor. */
+.poster-frame {
+ position:absolute;display:block;width:100%;aspect-ratio:720/1110;
+ top:50%;left:50%;transform:translate(-50%,-50%);container-type:inline-size;
+ box-shadow:0 0 0 1px #ffe5ba;isolation:isolate;text-align:left;
+}
+.cinema-room.lit .print-hit{z-index:4}
+.cinema-room.lit .poster-frame{
+ width:var(--read-width);left:calc(50% + var(--shift));
+ box-shadow:0 0 0 1.5px #fff4d8,0 0 0 4px #8f6738,0 0 22px 3px #ffd38991,0 5px 18px #0007;
+}
+.film-tip{
+ position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+ gap:4cqw;padding:6cqw 7cqw;pointer-events:none;opacity:0;visibility:hidden;
+ background:linear-gradient(160deg,#10293a 0%,#091723 72%,#0a1e2d);
+ box-shadow:inset 0 0 22px #02091573;color:#fffaf1;
+}
+.room-1 .film-tip {background:linear-gradient(160deg,#45222a,#1f101a 75%,#321a1e)}
+.film-tip strong{font:700 9cqw/1.33 "Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;color:#fff0cf;letter-spacing:.025em;text-wrap:balance}
+.film-tip strong span{display:block}
+.film-credit {display:block;color:#f4d4a5;font-size:6.45cqw;line-height:1.5;white-space:nowrap;border-bottom:1px solid #ecc99466;padding-bottom:4.4cqw}
+.film-description {font-size:7.44cqw;line-height:1.57;letter-spacing:.01em;line-break:strict;text-wrap:pretty;overflow-wrap:anywhere}
+.film-play{color:var(--tint);font-size:6.8cqw;line-height:1.45;letter-spacing:.07em;font-weight:600;display:flex;gap:2.6cqw;align-items:center}
+.film-play:before{content:'';border-left:4.1cqw solid currentColor;border-block:2.7cqw solid transparent}
+.cinema-room.lit .film-tip {opacity:1;visibility:visible}
+html[data-motion=on] .film-tip {transition:opacity .16s ease}
+@media(max-height:490px) and (orientation:landscape) {
+ .film-bar{padding-block:1px}
+ .film-bar .control{min-height:29px;height:29px}
+}
+</style>
+<style>/* Rotunda */
+#main[data-room="library"] .stage{position:relative;background:#30201a}
+.library-view{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:#30201a;--focus:#fff4c7}
+.library-view [hidden],.lib-reader [hidden],.book-catalog [hidden]{display:none!important}
+.lib-world{position:absolute;left:50%;top:50%;width:max(100%,177.777778dvh);aspect-ratio:16/9;transform:translate(-50%,-50%);user-select:none}
+.lib-world>img{position:absolute;display:block;pointer-events:none}
+.lib-photo{inset:0;width:100%;height:100%}
+.lib-person{mask-image:linear-gradient(to right,transparent,#000 9% 91%,transparent),linear-gradient(transparent,#000 7% 93%,transparent);mask-composite:intersect}
+.lib-person.left{left:11.19792%;top:53.24074%;width:13.125%;height:32.77778%}
+.lib-person.right{left:71.61458%;top:44.07407%;width:8.95833%;height:27.68519%}
+.lib-world:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,transparent 38%,#1e0d0017 79%,#130a032d);pointer-events:none}
+.lib-book{position:absolute;top:41.64%;width:9.18%;height:22.96%;display:block;isolation:isolate;cursor:pointer;border:0;background:#d8b88c;border-radius:2px 3px 3px 2px;padding:0;box-shadow:0 3px 3px #2c150bb0,-2px 0 0 #51280f80;transition:transform .28s cubic-bezier(.2,.75,.2,1),box-shadow .21s;transform-origin:center bottom;color:#fff}
+.lib-book:first-of-type{left:37.79%}.lib-book:nth-of-type(2){left:53.03%}
+.lib-book img,.flying-book img{display:block;width:100%;height:100%;border-radius:inherit;filter:sepia(.09) brightness(.963)}
+.lib-book:after,.flying-book:after{content:"";position:absolute;inset:0;box-shadow:inset 1px 0 2px #fff7da66,inset -1px -1px 2px #49240036;background:linear-gradient(90deg,#36240738,transparent 2%,#fff5e74a 3.4%,#4125002b 4.6%,transparent 6.1%,transparent 90%,#965d1914);pointer-events:none}
+.lib-book.picked,.lib-book:focus-visible{z-index:3;transform:translateY(-5%) scale(1.078);outline:2px solid #ffefbf;outline-offset:2px;box-shadow:0 6px 30px #ffcd74,0 16px 16px #361c0999}
+.lib-search{position:absolute;left:var(--gutter);bottom:var(--bottom);z-index:1;display:flex;align-items:center;gap:12px}
+.lib-search svg,.lib-btn svg,.book-catalog svg,.lib-return svg{width:1.28em;height:1.28em;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;flex-shrink:0}
+.lib-search svg{color:#f4d8a6}
+.lib-glass,.lib-tip,.lib-reader button,.lib-return,.book-catalog{color:#fffbf2;background:#0b2233e8;border:1px solid #fff5df60;border-radius:10px;box-shadow:0 6px 18px #00111a30;backdrop-filter:blur(20px)}
+.lib-glass{padding:0 21px;font-weight:600;letter-spacing:.06em;font-size:clamp(15px,1.1vw,20px);min-height:50px}
+.lib-glass:hover,.lib-reader button:not(:disabled):hover,.lib-return:hover{background:#284250;border-color:#efce97}
+.lib-tip{position:absolute;z-index:5;max-width:calc(100% - 24px);width:302px;padding:19px 21px 18px;pointer-events:none;background:#0b1d2bed;border-left:3px solid #dec495}
+.lib-tip b{display:block;font-size:18px;color:#ffebc5;margin:5px 0 7px;line-height:1.45}
+.lib-tip p,.lib-row small{line-height:1.7;margin:0;font-size:14px}
+.lib-tag{display:block;color:#e2d0b5;font-size:12px;letter-spacing:.08em}
+.lib-tip.touch{pointer-events:auto;left:50%;bottom:calc(70px + var(--bottom));transform:translateX(-50%);width:380px}
+.lib-tip.touch b{padding-right:20px}
+.lib-tip button{display:none}
+.lib-tip.touch button{display:flex;align-items:center;justify-content:center;border:none}
+.lib-read{background:#f5dfbd;color:#172939;padding:8px;border-radius:6px;font-weight:700;margin-top:14px;width:100%;min-height:44px}
+.lib-dismiss{position:absolute;top:2px;right:2px;background:none;font:25px Arial;width:42px;height:42px}
+.book-catalog{max-height:calc(100dvh - 32px);width:min(515px,94vw);max-width:none;border-radius:17px;padding:0;background:#102332f5;--focus:#f0ca89}
+.book-catalog::backdrop{background:#080d1591;backdrop-filter:blur(6px)}
+.book-catalog>div{padding:clamp(17px,4vw,28px)}
+.book-catalog header,.lib-head,.lib-bar,.lib-row,.lib-find,.lib-btn,.lib-return,.lib-pages,.lib-tools{display:flex;align-items:center}
+.book-catalog h2,.lib-head h1{margin:0;letter-spacing:.055em}
+.book-catalog h2{font-size:20px}
+.book-catalog header,.lib-head{justify-content:space-between;gap:12px}
+.book-catalog header button,.lib-find button{border:0;background:none;padding:0 8px;font:27px/1.2 Arial}
+.lib-find{margin:20px 0 16px;gap:10px;background:#fffdf6;color:#172e3c;padding:6px 14px;border-radius:7px}
+.lib-find input{flex:1;min-width:0;color:inherit;font-size:16px;line-height:2.2;background:transparent;border:0;outline:none}
+.lib-find:focus-within{box-shadow:0 0 0 3px #e7c58b}
+.lib-count{color:#e4cead;font-size:13px;letter-spacing:.06em;margin:0 0 9px}
+.lib-row{color:inherit;text-align:left;background:none;width:100%;gap:18px;padding:17px 5px;border:0;border-top:1px solid #fff3;border-radius:0}
+.lib-row:hover{background:#fffcf00d}
+.lib-row img{width:clamp(65px,17vw,91px);box-shadow:0 4px 12px #0006;border-radius:2px}
+.lib-row b{display:block;color:#ffebc5;font-size:17px;line-height:1.5;margin:4px 0}
+.lib-row small{display:block;color:#f6f3ed;font-size:13px}
+.lib-reset{padding:10px 16px;color:#1c3540;background:#f5dfbd;border:0;border-radius:7px;margin-top:16px}
+.lib-opening,.lib-reader{position:absolute;inset:0;z-index:10}
+.lib-opening{perspective:1700px;background:#0b121bc9;backdrop-filter:blur(6px)}
+.flying-book{position:absolute;transform-origin:left center;backface-visibility:hidden;transform-style:preserve-3d;box-shadow:0 20px 45px #11070066;border-radius:2px 6px 6px 2px}
+.lib-leaves{position:absolute;background:linear-gradient(90deg,#c7b495,#fffdf1 8%,#fffef7);box-shadow:2px 3px 0 #ede1c7,5px 6px 0 #a38b6f,7px 8px 0 #6a3824;border-radius:2px 6px 6px 2px}
+body:has(.lib-reader) :is(.mast,footer),body:has(.lib-opening) :is(.mast,footer){visibility:hidden}
+.lib-reader{background:#0c161fd9;backdrop-filter:blur(24px) saturate(.68);display:grid;grid-template-rows:auto minmax(0,1fr) auto;--focus:#f7cb90}
+.lib-head,.lib-bar{background:#0b1b26e8;padding:11px clamp(12px,2vw,33px)}
+.lib-head{padding-top:max(11px,env(safe-area-inset-top));border-bottom:1px solid #fffaea22}
+.lib-head h1{font-size:clamp(14px,1.4vw,20px);color:#fff0d3;font-weight:600;line-height:1.45}
+.lib-reader button,.lib-return{font-size:15px;line-height:1.4;min-height:42px;min-width:42px;padding:0 12px;gap:6px;justify-content:center;border-color:#fffae93d;box-shadow:none;border-radius:7px;text-decoration:none;white-space:nowrap}
+.lib-reader button:disabled{opacity:.36;cursor:default}
+.lib-bar{justify-content:center;gap:clamp(18px,5vw,95px);padding-bottom:max(11px,env(safe-area-inset-bottom));border-top:1px solid #fffaea22}
+.lib-pages,.lib-tools{gap:7px}
+.lib-pages input{width:3.6em;line-height:2.2;text-align:center;font-size:16px;background:#f9f5eb;border:0;border-radius:5px;color:#1c3540;font-variant-numeric:tabular-nums}
+.lib-pages span{font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap;margin-right:5px}
+.lib-sheet{display:flex;overflow:auto;overscroll-behavior:contain;padding:16px;scrollbar-color:#71808b #19283366;perspective:1600px}
+.lib-sheet canvas{flex-shrink:0;display:block;margin:auto;box-shadow:0 7px 25px #0006;border-radius:2px}
+.lib-loading,.lib-fail{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#0b1b26ec;color:#fff1da;padding:15px 20px;border-radius:10px;text-align:center;min-width:235px}
+.lib-fail button{margin:14px auto 0;display:block}
+.lib-reader .lib-zoom{min-width:75px;font-variant-numeric:tabular-nums}
+.lib-reader .lib-source{color:#f9dfb7}
+[data-motion=off] .lib-book{transition:none}
+@media(max-width:700px){
+ .lib-glass{min-height:45px;padding:0 14px;font-size:14px;gap:8px}
+ .lib-reader button,.lib-return{padding:0 8px;min-width:38px;min-height:40px;font-size:14px}
+ .lib-bar{gap:14px;padding-inline:7px}
+ .lib-tools,.lib-pages{gap:4px}
+ .lib-pages input{width:2.6em}
+ .lib-reader .lib-zoom{min-width:58px}
+ .lib-sheet{padding:8px}
+ .lib-row{gap:12px}
+ .lib-return span{display:none}
+ .lib-source{position:absolute;right:62px;top:max(11px,env(safe-area-inset-top))}
+ .lib-head h1{padding-right:42px}
+}
+@media(max-width:350px){.lib-bar{gap:6px}.lib-reader button{min-width:34px;padding:0 5px}.lib-reader .lib-zoom{min-width:48px}.lib-pages span{font-size:12px;margin:0}}
+@media(max-height:530px){
+ .lib-tip.touch{bottom:50%;transform:translate(-50%,50%)}
+ .lib-tip{padding:12px 14px}
+ .lib-head,.lib-bar{padding-block:4px}.lib-reader button,.lib-return{min-height:35px}
+ .lib-source{top:4px}.lib-sheet{padding:6px}
+}
+@media(max-aspect-ratio: 9/21){.lib-world{width:380vw}.library-view{background:linear-gradient(#552f1d,#35190d)}}
+@media(min-aspect-ratio: 23/10){.lib-world{top:44%}}
+
+body:has(.library-view) .mast .brand img{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 4px #fff6db) drop-shadow(0 0 9px #fff4dcca)}
+@media(max-aspect-ratio: 2/3){
+ .lib-world{width:133.33333dvh}
+ .lib-photo{left:25%;top:-16.666667%;width:50%;height:133.33333%}
+ .lib-world:after{inset:-16.67% 25%}
+}
+@media(max-height:710px) and (orientation:portrait){.lib-tip.touch{bottom:calc(54px + var(--bottom));padding:10px 13px}.lib-tip.touch b{font-size:15px}.lib-tip.touch p{font-size:12px}.lib-tip.touch .lib-read{margin-top:7px}}
+
+/* Continuous page browsing */
+.lib-desk{position:relative;min-height:0;min-width:0;isolation:isolate;overflow:hidden}
+.lib-desk .lib-sheet,.flip-strip{position:absolute;inset:0;user-select:none;-webkit-user-select:none}
+.lib-desk .lib-sheet{cursor:grab;touch-action:pan-x pan-y pinch-zoom}
+.lib-desk.can-flip .lib-sheet{touch-action:pan-y pinch-zoom;overflow:hidden}
+.lib-desk.dragging .lib-sheet{cursor:grabbing}
+.lib-desk.previewing canvas{opacity:0}
+.flip-strip{pointer-events:none;display:grid;place-items:center;overflow:hidden}
+.flip-cell{position:absolute;inset:16px 0;display:flex;align-items:center;justify-content:center}
+.flip-cell img{display:block;max-height:100%;max-width:100%;object-fit:contain;border-radius:2px;box-shadow:0 6px 32px #0007}
+.flip-cell:nth-child(2){z-index:1}
+.flip-cell:nth-child(2) img{height:auto;width:auto;max-height:100%;max-width:82%;box-shadow:0 0 0 2px #f0ce8a,0 9px 35px #050d16b8}
+.flip-cell:first-child,.flip-cell:last-child{opacity:.47;transform:scale(.88);width:30%;right:auto;justify-content:flex-end}
+.flip-cell:last-child{right:0;left:auto;justify-content:flex-start}
+.flip-cell:first-child img,.flip-cell:last-child img{width:100%;height:100%;object-fit:contain;box-shadow:none}
+.flip-cell.no-preview:after{content:attr(data-page);font:40px Georgia,serif;color:#e9ca94}
+.lib-reader .flip-dock{background:#0b1b26ec;border-top:1px solid #fffaea22}
+.lib-reader .lib-bar{background:transparent;border:0;padding-top:0;gap:clamp(18px,3.8vw,61px)}
+.flip-track{width:min(94%,850px);margin:auto;display:flex;gap:11px;align-items:center;justify-content:center;height:34px;color:#ebd8b9;font:13px/1.2 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.flip-track span{min-width:22px;text-align:center}
+.flip-track input{flex:1;min-width:60px;margin:0;padding:0;appearance:none;-webkit-appearance:none;cursor:ew-resize;touch-action:none;background:transparent;height:32px;outline-offset:1px;--inkline:linear-gradient(to right,#f2ce8c 0 var(--filled),#4b5a64 var(--filled) 100%)}
+.flip-track input::-webkit-slider-runnable-track{background:var(--inkline);height:5px;border-radius:4px}
+.flip-track input::-moz-range-track{background:var(--inkline);height:5px;border-radius:4px}
+.flip-track input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:#ffe1ab;border-radius:50%;width:15px;height:15px;margin-top:-5px;box-shadow:0 0 0 3px #0b1b2670,0 0 0 5px #eccf9217}
+.flip-track input::-moz-range-thumb{background:#ffe1ab;border:0;border-radius:50%;width:15px;height:15px}
+.flip-hint{font-size:13px;letter-spacing:.025em;display:flex;gap:8px;align-items:center;color:#e2d7c4;white-space:nowrap}
+.flip-hint:before{content:'↔';font:21px/1 Arial;color:#f6d18e}
+.flipping .flip-hint{color:#ffe0ae}
+.flipping .lib-pages input{background:#ffe0a9;color:#101f2d}
+.flipping .flip-track input::-webkit-slider-thumb{box-shadow:0 0 0 6px #efcf9438}
+@media(max-width:840px){
+ .lib-reader .lib-bar{display:grid;grid-template-columns:auto auto;gap:5px clamp(10px,3vw,28px)}
+ .flip-hint{grid-column:1/-1;grid-row:2;justify-content:center;font-size:12px}
+ .flip-hint:before{font-size:17px}
+}
+@media(max-width:700px){
+ .flip-cell{inset:8px 0}
+ .flip-cell:first-child,.flip-cell:last-child{width:57%;left:-51%;right:auto;transform:scale(.9);transform-origin:right}
+ .flip-cell:last-child{left:auto;right:-51%;transform-origin:left}
+ .flip-cell:nth-child(2) img{height:auto;width:auto;max-height:100%;max-width:82%}
+ .flip-track{height:36px;gap:8px}
+}
+@media(max-width:359px){.lib-reader .lib-bar{gap:4px 6px}}
+@media(max-height:530px){
+ .flip-track{height:25px}
+ .flip-hint{display:none}
+ .lib-reader .lib-bar{display:flex;gap:12px}
+ .flip-cell{inset:6px 0}
+}
+
+@media(min-width:841px){.flip-hint{width:232px;justify-content:center}}
+@media(min-width:701px) and (max-aspect-ratio: 7/5){
+ .flip-cell:first-child{left:-22%;width:40%}
+ .flip-cell:last-child{right:-22%;width:40%}
+}
+.flip-cell:nth-child(2) img{background:#fff}
+[data-motion=off] .flip-cell{animation:none}
+
+/* Binding changes page flow, never the printed text, PDF canvas or numeric entry. */
+.lib-reader .lib-binding{gap:7px;padding-inline:13px;color:#f6d49a;font-size:14px;font-weight:600}
+.lib-reader[data-binding=left] .lib-binding svg{transform:scaleX(-1)}
+.lib-head h1{margin-right:auto}
+.flip-track input[dir=rtl]{--inkline:linear-gradient(to left,#f2ce8c 0 var(--filled),#4b5a64 var(--filled) 100%)}
+.lib-opening.bound-right .flying-book{transform-origin:right center;border-radius:6px 2px 2px 6px}
+.lib-opening.bound-right .lib-leaves{transform:scaleX(-1)}
+.lib-book.bound-right:after,.bound-right .flying-book:after{transform:scaleX(-1)}
+@media(max-width:700px){
+ .lib-head{gap:8px}
+ .lib-head h1{padding-right:0;font-size:14px;overflow-wrap:anywhere}
+ .lib-reader .lib-binding{margin-right:46px;padding-inline:9px;gap:4px;font-size:13px}
+ .lib-head .lib-return{flex:0 0 40px}
+ .lib-reader .lib-source{right:60px;top:max(11px,env(safe-area-inset-top))}
+}
+@media(max-width:365px){
+ .lib-reader .lib-binding{margin-right:41px;padding-inline:7px}
+ .lib-head{gap:5px}
+ .lib-head h1{font-size:12px}
+}
+@media(max-width:700px) and (max-height:530px){.lib-reader .lib-source{top:4px}}
+</style>
+<script src="catalog.js"></script>
+<script>document.getElementById("rkIcon").href=localRekikura.assets["rekikura.png"]</script>
+
+<style>body:has(.rk-m) .brand img{opacity:1}
+.rk-m{position:absolute;inset:0;isolation:isolate;--sea:#123b4b;--paper:#fffdf5f2;--shadow:0 6px 25px #112b4124;--rail:clamp(16px,2.5vw,44px);color:var(--sea);background:#ceb18b;font-family:"Yu Gothic",Meiryo,sans-serif}
+.rk-m [hidden]{display:none!important}
+.rk-m button,.rk-m a{color:inherit;border:0;background:none;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;padding:0;letter-spacing:.015em}
+.rk-m button:focus-visible,.rk-m a:focus-visible{outline:3px solid #faad38;outline-offset:3px}
+.rk-m :is(h1,h2,p){margin:0;line-height:1.56;letter-spacing:.025em;color:inherit}
+.mhall,.mstudio,.mview,.mimage,.medge,.mpoints,.mart,.mbusy{position:absolute;inset:0;width:100%;height:100%}
+.mhall{overflow:auto hidden;scrollbar-width:none;overscroll-behavior:none}
+.mphoto{position:relative;user-select:none;transform-origin:center}
+.mimage,.medge{pointer-events:none}
+.medge{opacity:0;filter:drop-shadow(0 0 10px #ffcd67);transition:.17s}
+.mhit{position:absolute;display:block;outline:none}
+.medge:has(+.mhit.lit){opacity:.58}
+.mspot,.mtip,.mpin{position:absolute;transform:translate(-50%,-50%)}
+.mspot{display:grid;place-items:center;line-height:1;border:1px solid #ffffffe6;box-shadow:0 0 0 5px #ffffff38,0 3px 13px #33230c47;background:#102e38ba;backdrop-filter:blur(8px);width:36px;height:36px;border-radius:50%;color:white;font-size:21px;transition:color .2s,background .2s}
+.mhit.lit{z-index:2}
+.mhit.lit .mspot{background:#fffcdf;color:#133a47;box-shadow:0 0 0 6px #ffe49861,0 0 27px #ffc457}
+.mtip{pointer-events:none;white-space:nowrap;left:50%;bottom:calc(100% + 18px);transform:translate(-50%,5px);opacity:0;padding:14px 20px;border-radius:13px;background:#fffdf4f5;box-shadow:var(--shadow);color:#133648;transition:.2s;line-height:1.7;font-size:16px}
+.mhit.lit .mtip{opacity:1;transform:translate(-50%,0)}
+.mtip small{display:block;font-weight:500;font-size:12px}
+.mdecide,.mchooser{display:none}
+.mstudio{overflow:hidden}
+.mview canvas{width:100%;height:100%;display:block;position:relative;outline:none;cursor:grab;touch-action:none}
+.mview canvas:active{cursor:grabbing}
+.msun{position:absolute;width:clamp(40px,6vw,106px);aspect-ratio:1;border-radius:50%;background:#fff8d1;box-shadow:0 0 70px 32px #fff3c985}
+.mnight .msun{background:#f2f7ff;box-shadow:0 0 38px 13px #e1eaff3b}
+.mpoints{pointer-events:none;overflow:hidden}
+.rk-m .mpin{pointer-events:auto;background:var(--sea);color:white;border-radius:40px;min-width:33px;padding:6px 12px;white-space:nowrap;box-shadow:0 2px 12px #08133338;border:1px solid #fff9;font-size:13px;line-height:1.42}
+.mpin:after{content:"";position:absolute;left:50%;height:14px;width:1px;background:white;bottom:-14px;box-shadow:0 0 3px #132e40}
+.mstudio[data-id=future] .mpin:after{height:var(--leader,14px);bottom:calc(-1 * var(--leader,14px))}
+
+.rk-m .mpin{transform:translate(-50%,calc(-100% - 14px))}
+.rk-m .mpin:is(.sel,:hover){color:#3c2909;background:#ffd476;z-index:1}
+.mhud{position:absolute;pointer-events:none;inset:0;display:flex;align-items:center}
+.mhud>*{pointer-events:auto}
+.mtitle{position:absolute;left:var(--rail);top:clamp(90px,14vh,154px);pointer-events:none}
+.mnum{font:bold 11px/1.4 Arial,sans-serif;letter-spacing:.15em;color:#266053}
+.rk-m .mtitle h1{font-size:clamp(21px,2.04vw,36px);letter-spacing:.06em;line-height:1.47}
+.mstatus,.mcredit{font-size:12px;opacity:.83;line-height:1.6}
+.mnight .mtitle,.mnight .mtitle .mnum{color:#fff}
+.mbar,.mback,.mtools,.mchooser,.mexit,.mbusy,.merror{position:absolute}
+.mbar,.rk-m .mback,.mtools,.mchooser,.rk-m .mexit,.merror{background:var(--paper);border-radius:30px;padding:5px;box-shadow:var(--shadow);border:1px solid #fffc;backdrop-filter:blur(12px);font-size:14px}
+.rk-m .mback,.mbar,.mchooser,.rk-m .mexit{bottom:var(--bottom,22px);min-height:49px}
+.rk-m .mback{left:var(--rail);padding:0 21px}
+.mbar,.mchooser,.rk-m .mexit{left:50%;transform:translateX(-50%);align-items:center;white-space:nowrap}
+.mbar,.mtools{display:flex;gap:2px}
+.rk-m :is(.mbar,.mchooser) button,.rk-m .mexit{border-radius:25px;min-height:39px;padding:0 16px}
+.mtools{right:var(--rail);top:48%;transform:translateY(-50%);flex-direction:column}
+.rk-m .mtools button,.rk-m .mx{border-radius:50%;width:39px;height:39px;display:grid;place-items:center}
+.rk-m svg{width:21px;height:21px;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.rk-m :is(.mhud,.msheet,.mchooser) button:hover{background:#e1ece8;color:#153244}
+.rk-m :is(.mbar,.msheet) button.sel,.rk-m a.mprimary,.rk-m .msheet button.mprimary{color:white;background:var(--sea)}
+.msheet{position:absolute;top:max(86px,12%);right:var(--rail);width:min(350px,35vw);max-height:calc(88% - 105px);overflow:auto;background:var(--paper);border:1px solid #ffffffbf;border-radius:22px;box-shadow:var(--shadow);padding:24px;scrollbar-width:thin;backdrop-filter:blur(20px)}
+.rk-m .msheet .mnum{margin:4px 25px 10px 0;letter-spacing:.07em}
+.rk-m .msheet h2{font-size:21px;line-height:1.43;margin:8px 0 15px}
+.rk-m .msheet p{font-size:15px;line-height:1.85;margin:10px 0}
+.rk-m .msheet .mnote{font-size:13px;border-top:1px solid #16384425;padding-top:12px}
+.rk-m .mx{position:absolute;top:9px;right:9px}
+.rk-m .msheet .mprimary,.mrow button{padding:10px 17px;border-radius:25px;font-size:14px;margin:8px 0;display:inline-block}
+.mrow{display:flex;align-items:center;gap:20px}
+
+.mstudio:has(.msheet:not([hidden])) .mtools{right:calc(var(--rail) + min(350px,35vw) + 12px)}
+.mtabs,.moptions{display:flex;gap:4px;margin-bottom:12px}
+.rk-m :is(.mtabs,.moptions) button{font-size:13px;flex:1;min-height:36px;border-radius:9px;background:#e7ede7}
+.rk-m .mtabs button:last-child{flex:1.35}
+.rk-m .midea{display:flex;width:100%;align-items:center;text-align:left;gap:12px;font-size:14px;border-top:1px solid #12283821;padding:12px 8px;border-radius:7px;line-height:1.56}
+.midea b{font:700 13px Arial;color:#c27d35}
+.midea.sel b{color:#ffde91}
+.msub{font-weight:bold;font-size:13px;margin:12px 0 6px}
+.msheet input{width:100%;margin:8px 0 14px;accent-color:var(--sea);cursor:pointer}
+.mbusy,.mart{display:grid;place-items:center;background:#102838db;color:white}
+.mbusy{pointer-events:none}
+.mpaper{width:100%;height:100dvh;overflow:auto;display:flex}
+.mpaper img{display:block;margin:auto;max-height:96%;max-width:96%;cursor:zoom-in}
+.mpaper.large img{max-width:none;max-height:none;cursor:zoom-out}
+.rk-m .mexit{color:var(--sea)}
+.merror{top:30%;left:50%;transform:translateX(-50%);padding:32px 58px 32px 24px}
+body:has(.mart:not([hidden])) :is(.mast,footer){visibility:hidden}
+@media (hover:none){.mhit.chosen .mtip{pointer-events:auto}.mdecide{display:block;padding-top:4px;color:#af5c16}}
+@media(max-aspect-ratio:13/10){
+ .mchooser{display:flex;left:var(--rail);transform:none}
+}
+@media(max-width:960px){
+ .rk-m :is(.mbar,.mchooser) button,.rk-m .mback{font-size:12px;padding-inline:10px}
+ .msheet{padding:16px}
+ .rk-m .msheet p,.rk-m .midea{font-size:13px}
+ .mtitle{top:88px}
+}
+@media(max-width:719px) and (orientation:portrait){
+ .rk-m .mbar{bottom:calc(var(--bottom,16px) + 60px);max-width:98%;gap:1px}
+ .rk-m .mtitle{top:88px;left:20px}
+ .rk-m .mnum,.mstatus{font-size:10px}
+ .rk-m .mtools{right:10px;top:44%;padding:2px}
+ .rk-m .mtools button{width:33px;height:36px}
+ .rk-m .mpin{font-size:11px;padding:6px 9px}
+ .msheet{width:calc(100% - 22px);right:11px;bottom:calc(var(--bottom,14px) + 60px);top:auto;padding:15px 19px;max-height:39dvh;border-radius:18px}
+ .rk-m .msheet h2{font-size:17px;margin:4px 0 9px}
+ .rk-m .msheet p{line-height:1.64}
+ .rk-m .msheet .mnum{margin:0 26px 5px 0}
+ .mstudio:has(.msheet:not([hidden])) :is(.mbar,.mtitle){display:none}
+ .mstudio:has(.msheet:not([hidden])) .mtools{right:9px;top:27%}
+ .rk-m .mchooser{gap:0;left:10px;padding:3px}
+ .rk-m .mchooser button{padding:0 8px}
+ .rk-m .mback{padding-inline:15px}
+ .mspot{width:40px;height:40px}
+ .mhit.lit .mtip{font-size:14px}
+ .rk-m .mtabs button{font-size:12px}
+}
+@media(max-width:380px) and (orientation:portrait){.rk-m .mchooser{left:50%;transform:translateX(-50%);bottom:calc(var(--bottom) + 58px)}.rk-m .mbar button{font-size:11px;padding:0 7px}}
+@media(max-height:525px) and (orientation:landscape){
+ .mtitle{top:65px}.rk-m .mtitle h1{font-size:16px}.mstatus,.mtitle .mnum{display:none}
+ .msheet{top:62px;max-height:calc(100% - 128px);padding:14px}
+ .rk-m .mtools button{width:30px;height:31px}
+ .mbar,.rk-m .mback{min-height:40px;padding-block:0}
+ .rk-m .mbar button{padding:0 8px;font-size:11px}
+ .rk-m .mchooser{display:none}
+}
+html[data-motion=off] .rk-m *{transition:none!important;animation:none!important}
+
+.mstudio.reading .mtitle{display:none}
+.rk-m .mpin.sel:before{content:'';position:absolute;bottom:-27px;left:50%;width:24px;height:13px;transform:translateX(-50%);border:2px solid #ffdf87;box-shadow:0 0 11px #ffcb58,inset 0 0 10px #ffb355a8;border-radius:50%}
+.mstudio[data-id=future] .mpin[title]{background:#fff4c6;color:#253850;border:2px solid #e9a441;box-shadow:0 0 0 3px #ffcc6678}
+.mstudio[data-id=future] .mpin.sel{background:#ffc553}
+.mstudio[data-id=future] .mpin[title]:after{background:#ffdb85}
+.mstudio[data-id=future] .mpin[title]:before{content:'';position:absolute;bottom:-25px;left:50%;transform:translateX(-50%);width:24px;height:12px;border-radius:50%;border:2px solid #ffde83;box-shadow:0 0 12px 3px #ffce5c88,inset 0 0 10px #ffd75c80}
+.rk-m .mstudio[data-id=future] .mpin.sel{background:#ffbc36}
+.mstudio[data-id=future] .mpin.sel:before{width:46px;height:21px;bottom:-32px}
+@media(max-width:719px) and (orientation:landscape){.rk-m .mbar button{padding-inline:5px;font-size:10px}.rk-m .mbar{left:49%}.rk-m .mback{padding:0 9px}}
+
+body:has(.rk-m) .mast .brand img{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 4px #ffffffe8)}
+.mstudio:has(.msheet:not([hidden])) .mpin:not(.sel){opacity:.92}
+@media(max-width:719px) and (orientation:portrait){
+ .rk-m .mstudio:not(.reading) .mtools{flex-direction:row;top:auto;bottom:calc(var(--bottom,16px) + 124px);right:50%;transform:translateX(50%)}
+ .rk-m .mstudio:not(.reading) .mtools button{width:42px}
+ .rk-m .mstudio.reading .mtools{top:17%;right:6px}
+ .rk-m .msheet .msub{margin:5px 0}
+ .rk-m .msheet .moptions{margin-bottom:4px}
+ .rk-m .msheet input{margin:6px 0}
+ .rk-m .msheet h2{margin-bottom:5px}
+ .rk-m .mpin{min-width:29px;padding-inline:7px}
+ .mstudio[data-id=boat] .mpin{min-width:27px;font-size:12px;padding:4px}
+ .mhit.lit .mtip{white-space:normal;min-width:184px}
+}
+
+/* Gallery wall, animated visitors & reading view */
+.mguest{position:absolute;pointer-events:none}
+.rk-m .myears{position:absolute;left:14.55%;top:28.6%;width:26.4%;height:17.8%;border:2px solid transparent;border-radius:3px}
+.rk-m .myears:is(:focus-visible,:hover){border-color:#fff5c9;box-shadow:0 0 18px #ffdf9f}
+.myearlabel{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:13px;border:1px solid #fff9;padding:7px 14px;border-radius:30px;background:#102f3ddb;color:white;box-shadow:0 4px 12px #35281938}
+.myearlabel svg{width:16px;height:16px}
+.myears:hover .myearlabel{background:#fffcdf;color:#113147}
+.rk-m .mchronology{margin:auto;padding:0;border:1px solid #fffa;color:#173d44;width:min(930px,94vw);max-width:96vw;max-height:min(88dvh,900px);background:#fffaf0;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px #08172855;font-family:"Yu Gothic",Meiryo,sans-serif}
+.rk-m .mchronology[open]{display:flex;flex-direction:column}
+.rk-m .mchronology::backdrop{background:#1327349e;backdrop-filter:blur(7px)}
+.mhistoryhead{position:relative;display:flex;align-items:center;padding:23px 36px 21px;color:#fff5df;background:#154450;flex:none}
+.rk-m .mhistoryhead h2{font-family:"Yu Mincho",serif;font-size:clamp(23px,3vw,33px);letter-spacing:.09em}
+.mhperiod{font:600 13px/1.5 Georgia,serif;color:#ffcd8c;letter-spacing:.2em}
+.rk-m .mhistoryhead .mx{top:50%;transform:translateY(-50%);right:22px;border:1px solid #ffffff64}
+.mperiods{display:grid;grid-template-columns:1fr 1.45fr 1fr 1fr;border-bottom:1px solid #d4ccb9;background:#f1ebdc;padding:0 16px;flex:none}
+.rk-m .mperiods button{min-height:52px;line-height:1.35;border-bottom:4px solid transparent;font-size:15px;padding:7px}
+.rk-m .mperiods button[aria-pressed=true]{color:#904124;background:#fffaf0;border-bottom-color:#b36133}
+.rk-m .mperiods button:hover{background:#fff6e5}
+.mrecords{padding:18px 36px 21px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0}
+.mrecords h3{font-size:21px;letter-spacing:.06em;margin:3px 0 14px;font-family:'Yu Mincho',serif;color:#174d54}
+.mrecords table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.68;color:#263e42;text-align:left}
+.mrecords thead{font-size:13px;color:#87502a;background:#f5ebd9}
+.mrecords :is(td,th){padding:10px 12px;border-bottom:1px solid #e4ddca;text-align:left;vertical-align:top}
+.mrecords tr :is(th,td):nth-child(-n+2){width:16%;white-space:nowrap}
+.mrecords tbody th{color:#125765;font-weight:bold}
+.mmoves{display:flex;justify-content:space-between;margin-top:15px;font-size:14px}
+.rk-m .mmoves button{padding:10px 16px;border-radius:24px;border:1px solid #143e4a38}
+.rk-m .mmoves .mforward{margin-left:auto;background:#154450;color:white}
+.rk-m .msheet .mmore{border-top:1px solid #123b4b27}
+.rk-m .mmore summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:5px;padding:12px 0;font-size:15px;font-weight:700}
+.rk-m .mmore summary::after{content:'＋';color:#946039}
+.rk-m .mmore[open] summary::after{content:'−'}
+.rk-m .mmore[open] summary{color:#904124;padding-bottom:1px}
+.rk-m .msheet .myearlink{font-size:13px;color:#174f59;text-decoration:underline;text-underline-offset:4px;margin:12px 0}
+.rk-m .msheet:has(.mmore) .mx{background:#f8f3e8;float:right;position:sticky;top:0;margin:-10px -10px 0 0}
+@media(max-width:720px){
+ .rk-m .mchronology{max-height:92dvh;border-radius:14px}
+ .mhistoryhead{padding:13px 18px}
+ .rk-m .mhistoryhead .mx{right:12px}
+ .mrecords{padding:14px 15px 17px}
+ .mrecords h3{font-size:17px;letter-spacing:0}
+ .mperiods{padding:0;grid-template-columns:1fr 1.55fr 1fr 1fr}
+ .rk-m .mperiods button{font-size:12px;padding:3px}
+ .mrecords thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ .mrecords tbody,.mrecords table{display:block}
+ .mrecords tbody tr{display:grid;grid-template-columns:auto 1fr;column-gap:12px;padding:9px 0;border-top:1px solid #dfd6bd;font-size:14px}
+ .mrecords :is(td,th){border:0;padding:0}
+ .mrecords td:nth-child(2){font-size:12px;color:#88481f;align-self:center}
+ .mrecords td:last-child{grid-column:1/-1}
+ .rk-m .mmoves button{font-size:12px}
+ .rk-m .mchooser{left:50%;transform:translateX(-50%);bottom:calc(var(--bottom,16px) + 58px)}
+ .rk-m .mchooser button{font-size:13px;padding-inline:12px}
+ .mstudio:has(.mmore) .msheet{max-height:43dvh}
+}
+@media(max-height:500px){.mhistoryhead{padding-block:8px}.mhperiod{display:none}.rk-m .mperiods button{min-height:40px}}
+
+
+/* FUTURE MAP — 体験開始ボタン */
+.rk-m .mbar button.mride{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#0d5262;color:#fff;font-size:15px;min-height:46px;padding:0 20px 0 13px;font-weight:700;box-shadow:inset 0 1px 0 #ffffff40,0 2px 5px #15364922}
+.rk-m .mbar button.mride svg{width:41px;height:27px;flex:none;stroke:none;filter:drop-shadow(0 1px 1px #0002)}
+.rk-m .mbar button.mride::after{content:"";width:6px;height:6px;margin-left:3px;transform:rotate(45deg);border-right:2px solid #ffe194;border-top:2px solid #ffe194}
+.rk-m .mbar button.mride:is(:hover,:focus-visible){background:#08777c}
+.rk-m .mbar button.mride:active{background:#123b4b}
+.rk-m .mdepart :is(.mhud,.mpoints){opacity:0;transition:opacity .19s}
+@media(max-width:960px){
+ .rk-m .mbar button.mride{font-size:13px;padding-inline:10px 13px;min-height:41px;gap:4px}
+ .rk-m .mbar button.mride svg{width:31px}
+}
+@media(max-width:815px){
+ .rk-m .mstudio[data-id="future"] .mbar button:not(.mride){padding-inline:6px;font-size:11px}
+}
+@media(max-width:719px) and (orientation:portrait){
+ .rk-m .mstudio[data-id="future"] .mbar{bottom:calc(var(--bottom) + 59px)}
+ .rk-m .mstudio[data-id="future"] .mbar button:not(.mride){padding-inline:9px;font-size:12px}
+ .rk-m .mstudio[data-id="future"] .mbar .mride{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);min-height:45px;border:2px solid #fffefa;box-shadow:var(--shadow);font-size:14px;padding-inline:15px 18px;gap:7px}
+.rk-m .mstudio[data-id="future"]:not(.reading) .mtools{flex-direction:row;top:auto;bottom:calc(var(--bottom,16px) + 182px);right:50%;transform:translateX(50%)}
+.rk-m .mstudio[data-id="future"]:not(.reading) .mtools button{width:38px}
+}
+@media(max-width:719px) and (orientation:landscape){
+ .rk-m .mstudio[data-id="future"] .mbar button:not(.mride){padding-inline:5px;font-size:10px}
+ .rk-m .mbar button.mride{min-height:37px;padding-inline:8px;font-size:11px}
+ .rk-m .mbar button.mride::after{display:none}
+}
+@media(max-width:590px) and (orientation:landscape){
+ .rk-m .mstudio[data-id="future"] .mbar{bottom:calc(var(--bottom) + 45px);left:50%}
+ .rk-m .mstudio[data-id="future"].reading .mbar{display:none}
+}
+</style><style>.aq{position:absolute;inset:0;isolation:isolate;background:#03142a;color:#f5fcff;font-family:"Yu Gothic UI","Meiryo",sans-serif;overflow:hidden;--ink:#eafaff;--glass:linear-gradient(145deg,#102f45ed,#041b32ee);--edge:1px solid #bfeafa63;--side:max(22px,env(safe-area-inset-left));--bottom:max(25px,env(safe-area-inset-bottom))}
+#main[data-room=aquarium] .stage{position:relative}
+.aq [hidden]{display:none!important}
+.aqView,.aqHall,.aqCast,.aqOcean,.aqUI{position:absolute;inset:0;width:100%;height:100%}
+.aqView{background-position:center;background-repeat:no-repeat;overflow:hidden;scrollbar-width:none;overscroll-behavior:contain}
+.aqStage{position:relative;background-size:100% 100%;background-repeat:no-repeat}
+.inside .aqStage{background-image:none!important}
+.aqCast,.aqUI{pointer-events:none}
+.aqUI :is(button,a,summary,.aqPanel,.aqNote){pointer-events:auto}
+.aqHall:before,.aqHall:after{content:"";pointer-events:none;position:absolute;inset:69.5% 0 0;mix-blend-mode:screen;opacity:.33;background:repeating-radial-gradient(ellipse at 45% 0%,#4de8ff00 3%,#3ae8ff36 3.7%,#9cedff66 3.9%,#4de8ff00 4.5%,transparent 7%);background-size:39% 130%;filter:blur(2px);mask-image:linear-gradient(transparent,#000 37%,transparent);animation:aqTide 14s ease-in-out infinite alternate}
+.aqHall:after{background-size:53% 80%;animation-delay:-6s;animation-duration:19s;opacity:.22}
+.aq.frozen .aqHall:before,.aq.frozen .aqHall:after{animation:none}
+@keyframes aqTide{to{background-position:18% 33%;background-size:51% 102%}}
+.aq button,.aq a{display:inline-flex;align-items:center;justify-content:center;gap:9px;line-height:1.45;font:600 14px/1.45 "Yu Gothic UI","Meiryo",sans-serif;text-decoration:none;color:#f7ffff;padding:11px 17px;border-radius:30px;background:#06283dda;border:var(--edge);cursor:pointer;transition:background .17s,box-shadow .17s}
+.aq button:hover,.aq a:hover{background:#19516b}
+.aq :focus-visible{outline:3px solid #ffe7a8;outline-offset:2px}
+.aq button.aqWindow,.aq button.aqLabel{position:absolute;padding:0;margin:0;background:transparent;border:0;pointer-events:auto}
+.aq button.aqLabel{top:62.74%;width:calc(var(--unit)*96);height:5.56%;border-radius:calc(var(--unit)*4);transform:translateX(-50%);flex-direction:column;gap:calc(2*var(--unit));background:linear-gradient(150deg,#1f465a,#061f31);box-shadow:inset 0 0 0 1px #ffd78a9c}
+.aqLabel small{font:600 calc(5.3*var(--unit))/1.2 Arial,sans-serif;letter-spacing:.12em;color:#f4ca87}
+.aqLabel strong{font-size:calc(9.6*var(--unit));letter-spacing:.026em}
+.aq button.aqLabel:hover{box-shadow:0 0 12px #ffe7aa}
+.aqDock,.aqBar{position:absolute;bottom:var(--bottom);display:flex;gap:8px;align-items:center}
+.aqDock{left:var(--side);flex-direction:row-reverse}
+.aqBar{left:50%;transform:translateX(-50%);width:max-content;max-width:92%;flex-wrap:wrap;justify-content:center}
+.aq .aqBar button,.aq .aqDock button{box-shadow:0 6px 18px #01152835;backdrop-filter:blur(12px)}
+.aq .aqPri{background:#ddf9ef;color:#0a3746;border-color:#e1fffa}
+.aq .aqPri:hover{background:white;color:#103856}
+.aq .aqBook b{font:600 12px Arial;letter-spacing:.05em;color:#aceaea;padding-left:9px;border-left:1px solid #70aeba}
+.aqMini{display:none}
+.aqPanel,.aqNote{position:absolute;overflow:auto;scrollbar-width:thin;scrollbar-color:#75bec6 transparent;background:var(--glass);backdrop-filter:blur(22px);border:var(--edge);box-shadow:0 20px 70px #00112652;right:var(--side);top:50%;transform:translateY(-50%);padding:24px;width:min(370px,92vw);border-radius:21px;max-height:calc(100% - 184px);color:#eafbff;line-height:1.75;overscroll-behavior:contain}
+.aqNote{left:var(--side);right:auto;max-width:34vw;width:340px}
+.aq :is(h2,h3,p){color:inherit;line-height:1.65;margin:0 0 12px;font-weight:500;letter-spacing:.035em}
+.aq :is(h2,h3){font-size:21px;font-weight:650}
+.aq p{font-size:14px}
+.aq .aqOver{font-size:12px;font-weight:600;letter-spacing:.11em;color:#99e8e3;margin:14px 0 4px}
+.aq .aqOver:first-child,.aq .aqX+.aqOver{margin-top:0}
+.aq .aqX{float:right;width:34px;height:34px;padding:0;font-size:21px}
+.aq .aqRow,.aq .aqLink{justify-content:space-between;text-align:left;width:100%;border-radius:11px;padding:11px 13px;background:#c9eeee0c;margin:4px 0;font-size:14px}
+.aq .aqLink{color:#ffde9d;border-color:#ffdf9247}
+.aqRef{font-size:12px;margin-top:12px;color:#b9dce6}
+.aqRef summary{cursor:pointer}
+.aq .aqRef a{font-size:12px}
+.aqNote button,.aq .aqTools button,.aq .aqReset{padding:7px 12px;margin:4px 3px 3px 0;font-size:13px}
+.aqModel{overflow:hidden;border-radius:13px;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 51% 0,#3c93a0,#0f435b 57%,#021a30)}
+.aqModel canvas{width:100%;display:block}
+.aqTools{display:flex;justify-content:center;gap:4px;margin:6px 0 13px}
+.aqTools+button{margin-bottom:12px}
+.aqGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.aqGrid button{flex-direction:column;background:#27637963;border-radius:14px;font-size:12px;padding:6px 5px 9px;gap:0}
+.aqGrid img{width:100%;height:78px;object-fit:contain}
+.aqGrid .unknown img{filter:brightness(0);opacity:.59}
+.aq.quiet .aqUI,body:has(.aq.quiet) :is(.mast,footer){visibility:hidden}
+.aq.quiet{cursor:none}
+.aqAlert{position:absolute;inset:45% 15%;text-align:center}
+@media(max-aspect-ratio:1.57){.aqMini{display:flex;gap:6px}}
+@media(max-width:1150px){.aq.inside .aqBar{bottom:90px}.aq.inside .aqNote,.aq.inside .aqPanel{top:80px;max-height:calc(100% - 240px);transform:none}.aq.inside .aqNote{max-width:42vw}}
+@media(max-width:800px),(max-aspect-ratio:1.18){
+.aq{--side:12px;--bottom:max(18px,env(safe-area-inset-bottom))}
+.aq .aqBar{bottom:86px;width:96%;max-width:96%;gap:5px}
+.aq button,.aq a{font-size:12px;padding:10px 12px}
+.aq .aqBook{gap:5px}
+.aq .aqBook b{font-size:11px;padding-left:5px}
+.aq .aqDock{gap:4px}
+.aq .aqBack{padding:10px}
+.aq .aqPanel,.aq.inside .aqPanel,.aq.inside .aqNote{top:auto;bottom:150px;max-height:calc(100% - 236px);max-width:none;transform:none;padding:18px;width:min(370px,calc(100% - 24px))}
+.aq.inside .aqNote{max-height:38vh;left:50%;transform:translateX(-50%)}
+.aq .aqPanel,.aq.inside .aqPanel{bottom:15px;max-height:calc(100% - 94px);z-index:5}
+body:has(.aq.panelOpen) footer,.aq.panelOpen :is(.aqDock,.aqNote,.aqBar){display:none}
+.aqPanel .aqModel canvas{max-height:29vh;object-fit:contain}
+.aq .aqNote p{font-size:13px;margin:4px 0}
+.aq :is(h2,h3){font-size:17px;margin-bottom:6px}
+}
+@media(max-height:520px) and (orientation:landscape){
+.aq .aqBar,.aq.inside .aqBar{bottom:10px;max-width:70%;gap:3px}
+.aq.inside .aqDock,.aq .aqDock{bottom:58px;flex-direction:column}
+.aq button{font-size:11px;padding:7px 9px}
+.aq.inside .aqNote,.aq.inside .aqPanel,.aq .aqPanel{left:auto;right:12px;transform:none;bottom:60px;top:61px;max-height:none;width:44vw;padding:12px}
+.aq .aqNote p{font-size:12px}
+.aq.inside .aqNote{max-width:41vw}
+}
+@media(max-width:390px){.aq.inside .aqBook b{display:none}.aq.inside .aqBook svg{display:none}.aq.inside .aqDock button{font-size:11px;padding:10px 8px}}
+.aqModel{position:relative}
+.aqDrag{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);color:#dcfafece;font-size:11px;pointer-events:none}
+.aqPanel .aqOver+.aqOver{margin:0}
+body:has(#main[data-room="aquarium"]) .mast .brand img{opacity:1;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 4px #d7f7ffd6)}
+.aq .aqDock button,.aq .aqBar button{white-space:nowrap}
+.aq .aqBar button:disabled{opacity:.66;cursor:default}
+.aq.inside .aqOcean{cursor:crosshair}
+.aq.watching .aqOcean{cursor:default}
+.aq.quiet .aqOcean{cursor:none}
+@media(max-width:1250px) and (min-width:1151px){.aq .aqBar button,.aq .aqDock button{font-size:13px;padding:10px 14px}}
+@media(max-width:600px){
+ .aq:not(.panelOpen) .aqBar{gap:4px;max-width:99vw;width:max-content;bottom:max(75px,calc(env(safe-area-inset-bottom) + 57px))}
+ .aq .aqBar button{padding:10px 8px;font-size:clamp(10px,2.75vw,13px)}
+ .aq .aqDock button{padding:10px;font-size:12px}
+ .aq.inside .aqNote{bottom:max(135px,calc(env(safe-area-inset-bottom) + 115px));max-height:34vh}
+ .aq.inside .aqNote h3{font-size:15px}
+ .aq.inside .aqNote p{line-height:1.55}
+ .aq .aqPanel{left:50%;transform:translateX(-50%)!important}
+}
+@media(max-width:430px){
+ .aq.inside .aqBook b{display:none}
+ .aq.inside .aqBook svg{display:none}
+}
+
+
+.aqRims{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.aqRims path{stroke:#fff5d3;stroke-width:3;fill:none;opacity:0;transition:opacity .18s;filter:drop-shadow(0 0 7px #e4ffff) drop-shadow(0 0 2px #ffb849)}
+.aqRims path.glow{opacity:1}
+.aq .aqWindow:focus-visible{outline:none}
+.aq .aqWindow{touch-action:manipulation}
+@media(max-width:820px){
+.aq:not(.inside) .aqMini{display:flex;gap:6px}
+.aq:not(.inside) .aqBar{bottom:calc(23% - 30px)}
+}
+@media(max-height:520px) and (orientation:landscape){
+.aq:not(.inside) .aqBar{bottom:12px}
+.aq:not(.inside) .aqDock{bottom:12px}
+.aq:not(.inside) .aqMini{display:none}
+.aq:not(.inside) .aqLabel small{display:none}
+}
+</style><style>
+/* どらごん太の館内案内 */
+#doraAsk{display:none;position:absolute;right:calc(var(--gutter) + clamp(8px,1.45vw,28px));bottom:calc(100% + 6px);border:0;background:none;padding:0;align-items:center;gap:12px;filter:drop-shadow(0 3px 4px #0e222c40);border-radius:20px}
+body:has(.atrium):not(:has(.departing,.arrival,.lobby-tip.touch:not([hidden]))) #doraAsk{display:flex}
+body:has(#doraChat[open]) #doraAsk{opacity:0}
+.doraFigure{display:block;height:clamp(76px,14.8vh,156px);width:auto;transition:transform .18s}
+.doraCall{display:flex;align-items:center;gap:7px;position:relative;background:#fffcf2;color:#143c39;font:bold clamp(13px,1vw,18px)/1.5 "Yu Gothic",Meiryo,sans-serif;padding:.78em .94em .78em 1.12em;border-radius:2em;margin-bottom:6%;white-space:nowrap}
+.doraCall:after{content:"";position:absolute;left:calc(100% - 2px);top:47%;border:6px solid transparent;border-left:10px solid #fffcf2;transform:rotate(10deg)}
+#doraAsk:hover .doraFigure{transform:translateY(-4px)}
+#doraAsk:hover .doraCall{color:#126149}
+#doraAsk:focus-visible{outline-color:white;box-shadow:0 0 0 7px #1f534c}
+#doraChat{position:fixed;inset:auto var(--gutter) max(var(--gutter),env(safe-area-inset-bottom)) auto;margin:0;padding:0;width:min(372px,100vw - 2 * var(--gutter));max-width:none;height:min(510px,100dvh - 2 * var(--gutter));max-height:calc(var(--dv,100dvh) - 24px);border:1px solid #ffffffb8;border-radius:22px;overflow:hidden;background:#f5f5ed;color:#172f39;box-shadow:0 15px 65px #0b253e4d;font-family:"Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+#doraChat[open]{display:flex;flex-direction:column}
+#doraChat::backdrop{background:#0e253a24;backdrop-filter:none}
+#doraChat button{cursor:pointer;border:none;background:none;margin:0}
+#doraChat :focus-visible{outline:3px solid #e4a445;outline-offset:-3px}
+.doraTop{flex:none;background:#103040;color:white;display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px}
+.doraTop h2{margin:1px 0 0;font-size:19px;line-height:1.3;letter-spacing:.08em;color:white;font-weight:700}
+.doraTop small{display:block;color:#f5dba9;font-size:11px;letter-spacing:.12em;font-weight:600}
+.doraPic{background:#fffbe9;display:grid;place-items:center;width:52px;height:52px;border-radius:50%}
+.doraPic svg{width:46px}
+#doraClose{display:grid;place-items:center;color:white;margin-left:auto!important;width:42px;height:42px;border-radius:50%;background:#ffffff14!important}
+#doraClose:hover{background:#ffffff2a!important}
+.doraBody{flex:1;overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;padding:18px 16px;scroll-padding:12px}
+#doraLog{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.doraMsg{padding:12px 15px;background:white;border-radius:4px 18px 18px;max-width:96%;font-size:14px;line-height:1.75;overflow-wrap:anywhere;white-space:pre-line;box-shadow:0 1px 3px #2038400a}
+.doraMsg.mine{background:#206451;color:white;align-self:flex-end;border-radius:18px 4px 18px 18px;max-width:90%}
+.doraMsg a{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#166450;border-top:1px solid #d8e8df;margin-top:10px;padding-top:9px;text-decoration:none;font-weight:bold;font-size:13px;min-height:36px}
+.doraMsg a:after,#doraOptions button:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg);flex:none;margin-right:3px}
+.doraMsg a:hover{text-decoration:underline}
+#doraOptions{display:grid;gap:7px;margin-top:16px}
+#doraOptions button{display:flex;align-items:center;gap:11px;text-align:left;border:1px solid #c8dbcf;background:#fafffc;color:#205749;font-size:14px;line-height:1.45;min-height:44px;padding:9px 14px;border-radius:13px;font-weight:600}
+#doraOptions button:after{margin-left:auto}
+#doraOptions button:hover{background:#e2f3e8;border-color:#71a08f}
+#doraOptions svg{width:19px;height:19px;color:#287159;flex:none}
+#doraForm{flex:none;background:#fff;display:flex;gap:9px;align-items:center;padding:12px 14px;border-top:1px solid #dee5de}
+#doraText{border:1px solid #d1dfda;background:#f7faf8;color:#152e34;min-width:0;flex:1;border-radius:23px;height:44px;padding:0 16px;font-size:16px}
+#doraText::placeholder{font-size:14px;color:#63766f}
+#doraForm button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#19624c;color:white}
+#doraForm button:disabled{cursor:default;background:#dce8df;color:#516c61}
+@media(max-width:600px){.doraFigure{height:clamp(74px,12vh,105px)}#doraAsk{right:calc(var(--gutter) + 14px)}.doraCall{font-size:12px}}
+@media(max-height:620px) and (orientation:landscape){
+ #doraAsk{right:calc(var(--gutter) + 142px);bottom:0;gap:8px}
+ .doraFigure{height:clamp(52px,14vh,80px)}
+ .doraCall{margin:0;font-size:12px;padding:.65em .7em}
+}
+@media(max-height:530px){.doraTop{padding:6px 12px}.doraPic{height:40px;width:40px}.doraPic svg{width:35px}.doraTop h2{font-size:16px}.doraTop small{font-size:10px}#doraForm{padding:6px 12px}}
+@media(max-width:360px) and (orientation:landscape){.doraCall{display:none}}
+@media(prefers-reduced-motion:reduce){#doraAsk:hover .doraFigure{transform:none}}
+[data-motion=off] #doraAsk:hover .doraFigure{transform:none}
+
+</style><style>
+/* Place the guide on the near edge of the atrium floor. */
+#doraAsk{--height:min(27.625dvh,20.4vw,416px);position:fixed;bottom:5.6dvh;right:max(13.35vw,calc(var(--gutter) + 148px));height:var(--height);width:calc(.96 * var(--height));filter:none;isolation:isolate;overflow:visible;justify-content:center;gap:0;align-items:center;pointer-events:none!important}
+#doraAsk .doraFigure{display:none}
+.doraStage{display:block;position:absolute;inset:0;pointer-events:none}
+.doraStage .doraLive,.doraStage img{position:absolute;display:block;inset:0;width:100%;height:100%;z-index:2;object-fit:contain}
+.doraStage .doraLive,.doraStage:not(.isLive) .doraReflection,.doraStage.isLive img{visibility:hidden}
+.doraStage.isLive .doraLive{visibility:visible}
+.doraStage:after{content:"";position:absolute;inset:6% 12% 4% 3%;border-radius:46% 46% 33% 33%;pointer-events:auto;cursor:pointer;z-index:3}
+.doraStage:before{content:"";position:absolute;inset:84% -17% -7% 7%;transform:rotate(-3deg);background:radial-gradient(ellipse 49% 43% at 51% 50%,#17202f68,rgba(27,37,58,.22) 45%,transparent 100%);pointer-events:none;mix-blend-mode:multiply}
+.doraShade{position:absolute;left:25%;width:47%;bottom:-.1%;height:9%;transform:rotate(-3deg);background:radial-gradient(ellipse 29% 39% at 33% 51%,#151522c4,transparent),radial-gradient(ellipse 29% 39% at 66% 58%,#151522be,transparent),radial-gradient(ellipse 47% 49% at 50% 54%,#1c1d2b90,transparent);filter:blur(1.5px)}
+.doraReflection{position:absolute;top:89%;left:0;width:100%;height:83%;transform:scaleY(-1);filter:blur(2.2px) saturate(.65);mask-image:linear-gradient(transparent 58%,#000 95%);opacity:.16}
+#doraAsk .doraCall{position:absolute;z-index:5;right:87%;top:24%;pointer-events:auto;margin:0;box-shadow:0 3px 14px #10212c24;font-size:clamp(12px,1vw,16px);padding:.68em .85em .68em 1.05em;gap:.48em;background:#fffdf4f5;transition:box-shadow .2s,transform .2s}
+#doraAsk .doraCall:after{border-left-color:#fffdf4f5}
+#doraAsk:is(:hover,:focus-visible) .doraCall{box-shadow:0 4px 18px #10212c48;transform:translateY(-2px)}
+#doraAsk .doraCall svg{width:1.35em;height:1.35em}
+body:has(#doraChat[open]) #doraAsk{opacity:1}
+body:has(#doraChat[open]) #doraAsk .doraCall{visibility:hidden}
+@media(orientation:portrait){
+ #doraAsk{--height:min(22.1dvh,45.9vw);right:2.3vw;bottom:max(10dvh,calc(var(--gutter) + 58px))}
+ #doraAsk .doraCall{font-size:clamp(11px,2.95vw,15px);right:87%;top:25%}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #doraAsk{--height:min(29.75dvh,22.95vw);bottom:3dvh;right:calc(var(--gutter) + 124px)}
+ #doraAsk .doraCall{font-size:11px;display:flex}
+}
+@media(max-width:490px) and (orientation:landscape){
+ #doraAsk .doraCall{padding:.7em;font-size:0;width:34px;height:34px;justify-content:center}
+ #doraAsk .doraCall svg{width:20px;height:20px}
+}
+@media(min-aspect-ratio:2/1){#doraAsk{bottom:1.5dvh;--height:24.65dvh}}
+@media(prefers-reduced-motion:reduce){#doraAsk .doraCall{transition:none!important;transform:none!important}}
+[data-motion=off] #doraAsk .doraCall{transition:none!important;transform:none!important}
+
+
+.doraPic{overflow:hidden;isolation:isolate;flex-shrink:0;width:60px;height:60px;background:radial-gradient(circle at 44% 28%,#282c32 0%,#111419 60%,#060709 100%);box-shadow:0 0 0 1px #ffffff38}
+.doraPic img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-height:530px){.doraPic{width:44px;height:44px}}
+
+/* The hint only appears for a hovering pointer. The button remains accessible by touch or keyboard. */
+#doraAsk .doraCall{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(3px);transition:opacity .12s ease, transform .15s ease}
+#doraAsk[data-pointing=yes]:hover .doraCall{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(-2px)}
+#doraAsk .doraCall:before{content:"";position:absolute;top:0;left:98%;bottom:0;width:clamp(22px,calc(var(--height) * .125),55px)}
+body:has(#doraChat[open]) #doraAsk .doraCall{visibility:hidden!important;pointer-events:none!important}
+.doraStage:after{inset:0;border-radius:0;clip-path:polygon(34% 3%,66% 3%,68% 18%,82% 22%,82% 51%,73% 60%,77% 84%,67% 85%,64% 97%,34% 97%,32% 85%,26% 84%,22% 73%,13% 68%,14% 55%,20% 53%,17% 26%,23% 20%,32% 18%)}
+
+</style><script>// Per-document modules. Failed requests can be retried.
+window.RK=(()=>{
+ const jobs=new Map(),local=window.localRekikura
+ const src=p=>window.rkVersioned?.[p]||p
+ function once(k,fn){
+  if(!jobs.has(k))jobs.set(k,Promise.resolve().then(fn).catch(e=>{jobs.delete(k);throw e}))
+  return jobs.get(k)
+ }
+ function script(path){
+  return once(path,()=>new Promise((resolve,reject)=>{
+   const el=document.createElement('script')
+   el.onload=()=>{el.remove();resolve()}
+   el.onerror=()=>{el.remove();reject(new Error(path))}
+   el.src=src(path);document.head.append(el)
+  }))
+ }
+ function style(id){
+  const link=document.querySelector('link[data-room-css="'+id+'"]')
+  if(link)return once('css:'+id,()=>new Promise((resolve,reject)=>{
+   link.onload=resolve;link.onerror=()=>{link.removeAttribute('href');reject(new Error(id))}
+   link.href=src(link.dataset.src)
+  }))
+ }
+ const three=()=>script('facilities/museum/three.js')
+ async function room(id,modules,assets){
+  const key='facilities/'+id+'/page.js'
+  if(modules[key])return modules[key]
+  await once('room:'+id,async()=>{
+   const load=[style(id),script(key)]
+   if(id==='library')load.push(...["book-previews-1.js","book-previews-2.js"].map(script))
+   if(id==='museum')load.push(three(),script('drive/software.js'))
+   if(id==='aquarium')load.push(three(),script('facilities/aquarium/sea.js'))
+   await Promise.all(load)
+   window['install'+id[0].toUpperCase()+id.slice(1)](modules,assets)
+  })
+  return modules[key]
+ }
+ const drive=()=>Promise.all([script('drive-cards.js'),...['world','style','play'].map(n=>script('drive/'+n+'.js'))])
+ async function secondFilm(signal){
+  await Promise.all([1,2,3].map(i=>script('film-02-'+i+'.js')))
+  if(signal.aborted)return null
+  const parts=[]
+  for(const part of local.segments){
+   for(let start=0;start<part.length;start+=1048576)parts.push(decode(part.slice(start,start+1048576)))
+  }
+  const movie=new Blob(parts,{type:'video/mp4'})
+  if(movie.size!==40440238)throw Error('Incomplete video')
+  return URL.createObjectURL(movie)
+ }
+ function decode(s){
+  if(Uint8Array.fromBase64)return Uint8Array.fromBase64(s)
+  const b=atob(s),a=new Uint8Array(b.length)
+  for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i)
+  return a
+ }
+ async function unpack(buf){
+  if('DecompressionStream' in window)return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+  await script('vendor/fflate.js');return fflate.gunzipSync(new Uint8Array(buf)).buffer
+ }
+ async function binary(path,signal){
+  signal?.throwIfAborted?.()
+  let buf
+  if(local?.packed){
+   const packet=local.packed[path]
+   if(!packet)throw new Error(path)
+   await script(packet)
+   if(!local.chunks[path])throw Error('Missing asset: '+path)
+   buf=decode(local.chunks[path])
+   signal?.throwIfAborted?.();buf=await unpack(buf)
+  }else{
+   const response=await fetch(src(path),{signal})
+   if(!response.ok)throw new Error(path)
+   buf=await response.arrayBuffer()
+   if(path.endsWith('.glb')&&new Uint8Array(buf,0,2)[0]===31)buf=await unpack(buf)
+  }
+  signal?.throwIfAborted?.();return buf
+ }
+ return {room,three,drive,binary,src,secondFilm,village:()=>script('drive/world.js')}
+})();
+</script></head>
+<body>
+  <a class="skip" href="#main" id="skip">本文へ移動</a>
+  <header class="mast">
+    <a class="brand" href="#/entrance" aria-label="レキクラ エントランス"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-text"><b>レキクラ</b><small>神恵内村 歴史とくらしのアーカイブ</small></span></a>
+    <nav aria-label="共通操作"><a class="control" id="home" href="#/entrance"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9" stroke-width="3"/></svg>ホーム</a><button class="control" id="settings" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><g stroke-width="3.4"><circle cx="12" cy="12" r="7.1"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.6 1.6M17.4 17.4 19 19M5 19l1.6-1.6M17.4 6.6 19 5"/></g></svg>設定</button></nav>
+  </header>
+  <main id="main" tabindex="-1" aria-busy="true"><p class="wait">館内を読み込んでいます…</p></main>
+  <noscript>館内を開くには、ブラウザのJavaScriptを有効にしてください。</noscript>
+  <div id="announcer" role="status" class="sr"></div>
+  <footer><span class="location"><span class="pin" aria-hidden="true"></span>現在地 <strong id="location">エントランス</strong></span><button type="button" id="doraAsk" aria-label="どらごん太に聞く　館内案内チャット" aria-haspopup="dialog" aria-controls="doraChat" aria-expanded="false">
+ <span class="doraCall"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#276553" d="M12 2C6 2 1 5.8 1 11c0 3 1.6 5.5 4.3 7.2L4 22.4l5.8-2.6Q11 20 12 20c6.1 0 11-4 11-9S18 2 12 2Z"/><path d="M7 11h.1M12 11h.1M17 11h.1" stroke="white" stroke-width="2.6" stroke-linecap="round"/></svg>ぼくに聞いてね！</span>
+ <span class="doraStage" aria-hidden="true">
+ <span class="doraShade"></span><canvas class="doraReflection" width="120" height="125"></canvas>
+ <img alt="" data-wave="facilities/entrance/hello144.webp" data-still="facilities/entrance/rest144.webp" id="rkStill">
+ <canvas class="doraLive"></canvas></span>
+ </button>
+<button class="nav-trigger" id="navigate" aria-haspopup="dialog" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4h14M8 12h14M8 20h14" stroke-width="2.4"/><path d="M2 4h.1M2 12h.1M2 20h.1" stroke-width="3.5"/></svg>施設ナビ</button></footer>
+  <dialog id="doraChat" aria-labelledby="doraName">
+ <div class="doraTop"><span class="doraPic"><img alt="" width="60" height="60" data-face="facilities/entrance/portrait144.webp"></span>
+ <div><small>レキクラの案内人</small><h2 id="doraName">どらごん太</h2></div>
+ <button type="button" id="doraClose" aria-label="チャットを閉じる" autofocus><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+ <div class="doraBody" tabindex="0" aria-label="会話と質問の候補">
+ <div id="doraLog" role="log" aria-label="どらごん太との会話" aria-live="polite"></div>
+ <div id="doraOptions"></div>
+ </div>
+ <form id="doraForm"><input type="text" id="doraText" aria-label="どらごん太への質問" maxlength="180" placeholder="質問を入力してね" enterkeyhint="send" autocomplete="off"><button aria-label="質問を送る" type="submit" disabled><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" width="21" height="21" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></form>
+</dialog>
+
+<dialog id="overlay" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="close" id="close" aria-label="閉じる">×</button></div><div id="dialog-body"></div></dialog>
+  <script>document.getElementById("rkStill").src=localRekikura.assets["facilities/entrance/rest144.webp"];</script><script>(()=>{"use strict";
+
+const modules={},assets=window.localRekikura?.assets || new Proxy({}, {get:(_,k)=>RK.src(k)}),data=window.localRekikura?.data || {};
+modules["shared/data.js"]=(()=>{
+const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
+const isId = value => typeof value === 'string' && slug.test(value);
+const nonempty = value => typeof value === 'string' && Boolean(value.trim());
+function requireData(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+// サイト直下を起点とする、公開ファイルの相対パス。
+function assetPath(value) {
+  return nonempty(value) && /^[\p{L}\p{N}_./ -]+$/u.test(value) &&
+    value.split('/').every(part => part && part !== '.' && part !== '..');
+}
+function parseMuseum(data) {
+  requireData(data?.version === 1 && Array.isArray(data.facilities), '施設一覧の形式を確認してください。');
+  const ids = new Set();
+  for (const f of data.facilities) {
+    requireData(f && isId(f.id) && !ids.has(f.id) && nonempty(f.name) && nonempty(f.sign) && nonempty(f.description), '施設ID・施設名を確認してください。');
+    requireData(['hidden','open','coming-soon'].includes(f.state) && [0,1,2].includes(f.floor), '施設の表示状態・階を確認してください。');
+    requireData((f.bgm === null || assetPath(f.bgm)) && Array.isArray(f.previewImages) && f.previewImages.every(assetPath), '施設の音源・画像パスを確認してください。');
+    ids.add(f.id);
+  }
+  requireData(data.facilities.some(f => f.id === 'entrance' && f.state === 'open'), 'エントランスを入館可能にしてください。');
+  requireData(data.brandImage === null || assetPath(data.brandImage), 'キービジュアルのパスを確認してください。');
+  requireData(data.effects && typeof data.effects === 'object' && !Array.isArray(data.effects) && Object.entries(data.effects).every(([id,path]) => isId(id) && (path === null || assetPath(path))), '効果音の登録を確認してください。');
+  return data;
+}
+function parseCatalog(data, facilities) {
+  requireData(data?.version === 1 && Array.isArray(data.items), '資料一覧の形式を確認してください。');
+  const ids = new Set();
+  const types = ['video','book','photo','exhibit','event','tank','species'];
+  for (const item of data.items) {
+    requireData(item && isId(item.id) && !ids.has(item.id) && types.includes(item.type) && nonempty(item.title) && facilities.some(f => f.id === item.facility && f.id !== 'entrance'), '資料ID・種別・所属施設を確認してください。');
+    requireData(item.state === 'published', '配信用の台帳には公開確認済みの資料だけを登録してください。');
+    requireData(item.files && typeof item.files === 'object' && !Array.isArray(item.files) && Object.values(item.files).every(assetPath), '資料ファイルのパスを確認してください。');
+    if (['video','book','photo'].includes(item.type)) requireData(assetPath(item.files.main), '資料本体を指定してください。');
+    requireData(nonempty(item.credit) && typeof item.description === 'string' && Array.isArray(item.keywords) && item.keywords.every(nonempty), '資料の出典・紹介文・キーワードを確認してください。');
+    requireData(Array.isArray(item.related) && item.related.every(r => r && isId(r.id) && (r.note == null || typeof r.note === 'string')), '関連資料の参照IDを確認してください。');
+    ids.add(item.id);
+    if (item.type === 'photo') requireData(nonempty(item.alt), '写真の代替テキストを指定してください。');
+  }
+  return data.items;
+}
+async function request(path, signal, method = 'GET') {
+  if(data[path])return structuredClone(data[path]);
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  if (signal.aborted) cancel();
+  signal.addEventListener('abort', cancel, {once:true});
+  const timer = setTimeout(cancel, 15000);
+  try {
+    const response = await fetch(RK.src(path), {method,signal:controller.signal});
+    if (!response.ok) throw new Error('データを取得できませんでした。');
+    if (method === 'GET') {const row=await response.json();if(path.startsWith('./data/'))data[path]=structuredClone(row);return row;}
+  } finally {
+    clearTimeout(timer);
+    signal.removeEventListener('abort', cancel);
+  }
+}
+function readRoute(hash) {
+  if (hash === '' || hash === '#' || hash === '#/') return {facility:'entrance', item:null, page:1};
+  // 以前のワイヤーフレームからのリンクも受け付ける。
+  if (hash === '#theater') hash = '#/cinema';
+  if (/^#[a-z-]+$/.test(hash)) hash = '#/' + hash.slice(1);
+  const [path, query=''] = hash.slice(1).split(/\?(.*)/s);
+  const match = /^\/([^/]+)(?:\/([^/]+))?\/?$/.exec(path);
+  if (!match || !isId(match[1]) || (match[2] && !isId(match[2]))) return null;
+  const params = new URLSearchParams(query);
+  const value = params.get('page');
+  if (value !== null && (!match[2] || !/^[1-9]\d*$/.test(value) || !Number.isSafeInteger(Number(value)))) return null;
+  return {facility:match[1],item:match[2] || null,page:Number(value || 1)};
+}
+function routeTo(facility, item, page = 1) {
+  return '#/' + facility + (item ? '/' + item + (page > 1 ? '?page=' + page : '') : '');
+}
+
+return {isId,assetPath,parseMuseum,parseCatalog,request,readRoute,routeTo};})();
+
+modules["shared/ui.js"]=(()=>{
+function node(tag, text, className) {
+  const element = document.createElement(tag);
+  if (text != null) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+function link(text, href, className = 'action') {
+  const a = node('a',text,className);
+  a.href = href;
+  return a;
+}
+function button(text, handler, className = 'action') {
+  const b = node('button',text,className);
+  b.type = 'button';
+  b.addEventListener('click',handler);
+  return b;
+}
+function message(root,title,body,actions = []) {
+  const card = node('section',null,'notice');
+  const heading = node('h1',title);
+  card.append(heading,node('p',body));
+  const row = node('div',null,'actions'); row.append(...actions);
+  card.append(row); root.replaceChildren(card);
+}
+function createOverlay() {
+  const dialog = document.querySelector('#overlay'), body = document.querySelector('#dialog-body');
+  let trigger, cleanup;
+  function close() { if (dialog.open) dialog.close(); }
+  document.querySelector('#close').addEventListener('click',close);
+  dialog.addEventListener('click',event => { if (event.target === dialog) {
+    const r = dialog.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) close();
+  } });
+  dialog.addEventListener('close',() => {
+    if (dialog.open) return;
+    cleanup?.abort();
+    if (trigger?.isConnected) trigger.focus({preventScroll:true});
+    body.replaceChildren();
+  });
+  return {
+    close,
+    open(title, render, opener = document.activeElement) {
+      if (!dialog.open) trigger = opener;
+      cleanup?.abort(); cleanup = new AbortController();
+      document.querySelector('#dialog-title').textContent = title;
+      body.replaceChildren();
+      render(body,cleanup.signal);
+      if (!dialog.open) dialog.showModal();
+      document.querySelector('#close').focus({preventScroll:true});
+    }
+  };
+}
+
+return {node,link,button,message,createOverlay};})();
+
+modules["shared/settings.js"]=(()=>{
+const defaults = Object.freeze({bgm:false, sfx:false, motion:true});
+const settingsKey = 'rekikura.settings.v1';
+
+function normalize(value) {
+  const result = {...defaults};
+  for (const key of Object.keys(defaults)) {
+    if (typeof value?.[key] === 'boolean') result[key] = value[key];
+  }
+  return result;
+}
+function createSettings() {
+  const events = new EventTarget();
+  let current;
+  function read() {
+    try { return normalize(JSON.parse(localStorage.getItem(settingsKey))); }
+    catch { return {...defaults}; }
+  }
+  current = read();
+  window.addEventListener('storage', event => {
+    if (event.key === settingsKey || event.key === null) {
+      current = read();
+      events.dispatchEvent(new Event('change'));
+    }
+  });
+  return {
+    get value() { return {...current}; },
+    set(key, enabled) {
+      if (!Object.hasOwn(defaults,key)) return false;
+      current = {...current,[key]:Boolean(enabled)};
+      let saved = true;
+      try { localStorage.setItem(settingsKey,JSON.stringify(current)); } catch { saved = false; }
+      events.dispatchEvent(new Event('change'));
+      return saved;
+    },
+    onChange(handler, options) { events.addEventListener('change',handler,options); }
+  };
+}
+
+return {defaults,settingsKey,normalize,createSettings};})();
+
+modules["shared/audio.js"]=(()=>{
+// 素材未設定の施設は無音。切替中の入力は常に最後の行き先を優先する。
+function createAudio(settings) {
+  let bgmPath = null, current = null, unlocked = false, frame = 0, effectMap = {};
+  const effects = new Set(), speaking = new Set();
+  const level = 0.34;
+  function stop(audio) { audio.pause(); audio.removeAttribute('src'); audio.load(); }
+  function stopBgm() {
+    cancelAnimationFrame(frame);
+    if (current) stop(current.audio);
+    current = null;
+  }
+  function stopEffects() { for (const audio of effects) stop(audio); effects.clear(); }
+  function fade(audio, to, done) {
+    const from = audio.volume, start = performance.now();
+    function tick(now) {
+      const amount = Math.max(0,Math.min(1,(now-start)/240));
+      audio.volume = from + (to-from)*amount;
+      if (amount < 1) frame = requestAnimationFrame(tick);
+      else done?.();
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    if (!settings.value.sfx || document.hidden) stopEffects();
+    if (!unlocked || !settings.value.bgm || document.hidden || speaking.size) { stopBgm(); return; }
+    if (current && current.path !== bgmPath) {
+      const old = current;
+      fade(old.audio,0,() => { stopBgm(); sync(); });
+      return;
+    }
+    if (!bgmPath) return;
+    if (!current) {
+      const audio = new Audio(assets[bgmPath]);
+      current = {path:bgmPath,audio};
+      audio.loop = true;
+      audio.volume = 0;
+      audio.play().catch(() => { if (current?.audio === audio) stopBgm(); });
+    }
+    fade(current.audio,level);
+  }
+  function unlock() { if (!unlocked) { unlocked = true; sync(); } }
+  window.addEventListener('click',unlock,{capture:true,once:true});
+  window.addEventListener('keydown',unlock,{capture:true,once:true});
+  document.addEventListener('visibilitychange',sync);
+  window.addEventListener('pagehide',() => { stopBgm(); stopEffects(); });
+  window.addEventListener('pageshow',sync);
+  settings.onChange(sync);
+  return {
+    setEffects(map) { effectMap = map; },
+    move(path) { if (path !== bgmPath) { stopEffects(); bgmPath = path; sync(); } },
+    effect(name) {
+      if (!unlocked || !settings.value.sfx || document.hidden || !effectMap[name]) return;
+      const audio = new Audio(assets[effectMap[name]]);
+      effects.add(audio);
+      const clear = () => effects.delete(audio);
+      audio.addEventListener('ended',clear,{once:true});
+      audio.addEventListener('error',clear,{once:true});
+      audio.volume = 0.45;
+      audio.play().catch(clear);
+    },
+    bindMedia(media, signal) {
+      if (signal?.aborted) return;
+      const playing = () => { stopEffects(); speaking.add(media); sync(); };
+      const paused = () => { speaking.delete(media); sync(); };
+      for (const e of ['play','playing']) media.addEventListener(e,playing,{signal});
+      for (const e of ['pause','ended','error','emptied']) media.addEventListener(e,paused,{signal});
+      if (!media.paused && !media.ended) playing();
+      signal?.addEventListener('abort',() => { media.pause(); paused(); },{once:true});
+    }
+  };
+}
+
+return {createAudio};})();
+
+modules["shared/motion.js"]=(()=>{
+function createMotion(settings) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const events = new EventTarget();
+  const active = new Set();
+  const enabled = () => settings.value.motion && !reduced.matches;
+  function sync() {
+    document.documentElement.dataset.motion = enabled() ? 'on' : 'off';
+    if (!enabled()) for (const animation of active) animation.cancel();
+    events.dispatchEvent(new Event('change'));
+  }
+  settings.onChange(sync);
+  reduced.addEventListener('change',sync);
+  sync();
+  return {
+    get enabled() { return enabled(); },
+    onChange(handler, options) { events.addEventListener('change',handler,options); },
+    async play(element, keyframes, options = {}, signal) {
+      if (!enabled() || !element.animate || signal?.aborted) return;
+      const animation = element.animate(keyframes,{duration:180,easing:'ease-out',...options});
+      active.add(animation);
+      const cancel = () => animation.cancel();
+      signal?.addEventListener('abort',cancel,{once:true});
+      try { await animation.finished; } catch { /* 演出の中断後も操作を続ける。 */ }
+      finally { active.delete(animation); signal?.removeEventListener('abort',cancel); }
+    }
+  };
+}
+
+return {createMotion};})();
+
+modules["shared/room.js"]=(()=>{
+const { node, link }=modules["shared/ui.js"];
+const { routeTo }=modules["shared/data.js"];
+
+const listTitles = {cinema:'上映作品',library:'本棚',museum:'展示資料',aquarium:'水槽展示'};
+
+function renderRoom({root, facility, items, remembered}) {
+  const header = node('div',null,'heading');
+  header.append(node('h1',facility.name),node('p',facility.description));
+  const panel = node('section',null,'room-panel');
+  const sign = node('div',facility.sign,'room-sign'); sign.lang = 'en';
+  panel.append(sign,node('h2',listTitles[facility.id] || '展示資料'));
+  const list = items.filter(item => item.facility === facility.id);
+  if (!list.length) panel.append(node('p','公開資料はまだ登録されていません。','empty'));
+  const links = node('div',null,'item-list');
+  for (const item of list) {
+    const a = link(item.title,routeTo(facility.id,item.id),'item-link');
+    a.dataset.item = item.id; a.addEventListener('click',() => { remembered.item = item.id; });
+    links.append(a);
+  }
+  panel.append(links); root.append(header,panel);
+  if (remembered.item) {
+    const last = root.querySelector('[data-item="' + remembered.item + '"]');
+    last?.focus({preventScroll:true});
+    last?.scrollIntoView({block:'nearest'});
+  }
+}
+
+return {renderRoom};})();
+
+modules["shared/item.js"]=(()=>{
+const { node, link, button, message }=modules["shared/ui.js"];
+const { routeTo, request }=modules["shared/data.js"];
+
+async function renderItem({root,facility,item,route,signal,audio,items,museum,retry}) {
+  const back = () => link(item.type === 'video' ? '上映を閉じる' : facility.name + 'に戻る',routeTo(facility.id),'action subtle');
+  const failure = () => {
+    if (signal.aborted) return;
+    message(root,item.title,'この資料を読み込めませんでした。',[button('もう一度読み込む',retry),back()]);
+  };
+  const panel = node('article',null,'item-panel');
+  panel.append(node('h1',item.title));
+  if (item.description) panel.append(node('p',item.description));
+  const source = item.files.main;
+  const loading = node('p','資料を読み込んでいます…','fine');
+  loading.setAttribute('role','status');
+  const loaded = () => loading.remove();
+  if (item.type === 'video') {
+    const media = document.createElement('video');
+    media.controls = true; media.playsInline = true; media.preload = 'metadata';
+    media.setAttribute('aria-label',item.title);
+    if (item.files.poster) media.poster = item.files.poster;
+    if (item.files.captions) {
+      const track = document.createElement('track'); track.kind='captions'; track.srclang='ja';
+      track.label='日本語'; track.src=item.files.captions; media.append(track);
+    }
+    audio.bindMedia(media,signal);
+    signal.addEventListener('abort',() => { media.removeAttribute('src'); media.load(); },{once:true});
+    media.addEventListener('error',failure,{once:true,signal});
+    media.addEventListener('loadedmetadata',loaded,{once:true,signal});
+    media.src = source; panel.append(loading,media);
+  } else if (item.type === 'book') {
+    root.replaceChildren(loading);
+    try {
+      await request(source,signal,'HEAD');
+      if (signal.aborted) return;
+      const pdf = source + '#page=' + route.page;
+      const frame = node('iframe'); frame.title = item.title + ' PDFの' + route.page + 'ページ';
+      frame.addEventListener('load',loaded,{once:true,signal});
+      frame.src = pdf;
+      const alternate = link('PDFを別のタブで開く',pdf,'text-link'); alternate.target='_blank'; alternate.rel='noopener';
+      panel.append(loading,frame,alternate);
+    } catch { failure(); return; }
+  } else if (item.type === 'photo') {
+    const img = node('img'); img.alt = item.alt;
+    img.addEventListener('load',loaded,{once:true,signal});
+    img.addEventListener('error',failure,{once:true,signal}); img.src = source; panel.append(loading,img);
+  }
+  panel.append(node('p','出典・クレジット　' + item.credit,'credit'));
+  if (item.related.length) {
+    const related = node('div',null,'item-list');
+    for (const ref of item.related) {
+      const target = items.find(row => row.id === ref.id);
+      if (target && museum.facilities.some(f => f.id === target.facility && f.state === 'open')) {
+        related.append(link(ref.note ? target.title + '（' + ref.note + '）' : target.title,routeTo(target.facility,target.id),'item-link'));
+      }
+    }
+    if (related.childElementCount) panel.append(node('h2','関連資料'),related);
+  }
+  panel.append(back());
+  if (!signal.aborted) root.replaceChildren(panel);
+}
+
+return {renderItem};})();
+
+modules["facilities/entrance/page.js"]=(()=>{
+const { node, link, button }=modules["shared/ui.js"];
+const { routeTo }=modules["shared/data.js"];
+
+// Source coordinates of the walk-in areas and their illuminated edges.
+// Entries contain x, y, width, height and an SVG path relative to this hit area.
+const wide = {
+  library:[65,301,202,187,'M15 184 V109 C15 69 55 38 107 38 C150 38 192 65 192 104 V173'],
+  museum:[347,334,171,144,'M18 141 L18 56 35 40 144 43 158 58 V135'],
+  aquarium:[743,338,136,139,'M15 132 V71 Q15 56 29 56 L110 54 Q125 54 125 70 V136'],
+  cinema:[974,330,236,159,'M15 149 V61 L191 52 V158']
+};
+// The square render uses the same horizontal camera fit, adding 274 design units above and below.
+const square=Object.fromEntries(Object.entries(wide).map(([id,[x,y,w,h,path]])=>[id,[x,y+274,w,h,path]]));
+function alignDoor(element, tall) {
+  const [x,y,w,h,path]=(tall?square:wide)[element.dataset.room];
+  const width=1254, height=tall?1254:706;
+  Object.assign(element.style,{left:percent(x,width),top:percent(y,height),width:percent(w,width),height:percent(h,height)});
+  const edge=element.querySelector('svg');
+  edge.setAttribute('viewBox','0 0 '+w+' '+h);
+  edge.querySelector('path').setAttribute('d',path);
+}
+const base = 'facilities/entrance/';
+const percent = (x,range) => x * 100 / range + '%';
+async function mount({root, museum, prefetch, motion, signal, remembered}) {
+  const frame = node('section',null,'atrium');
+  frame.setAttribute('aria-label','エントランス　館内の入口');
+  const viewport = node('div',null,'panorama');
+  const scene = node('div',null,'hall');
+  const art = node('img',null,'interior');
+  art.alt='正面の窓から、日の光を反射する波と二つの峰をもつ窓岩が見える吹き抜け。2階のガラス張りの渡り廊下には、行き交う人と窓岩を撮影する人がいます。大窓の左に図書館と博物館、右にアクアリウムと映画館があります。';
+  art.draggable=false;art.fetchPriority="high";art.decoding="async";
+  const portrait = matchMedia('(orientation: portrait)');
+  const sheet = node('div',null,'lobby-tip');
+  sheet.hidden=true;
+  sheet.setAttribute('aria-live','polite');
+  const welcome = node('p',null,'lobby-help');
+  const left=button('‹',()=>pan(-1),'pan prev');
+  const right=button('›',()=>pan(1),'pan next');
+  left.setAttribute('aria-label','左の入口を見る');
+  right.setAttribute('aria-label','右の入口を見る');
+  const status = node('p',null,'sr');
+  status.textContent = '2階　' + museum.facilities.filter(f=>f.floor===2 && f.state==='coming-soon').map(f=>f.name).join('、') + 'は準備中です。';
+  let selected, moving=false, touched=false, pointer, panIndex=remembered.pan || 0;
+  const waiting=node('div','館内を読み込んでいます…','lobby-loading');
+  root.append(waiting);
+  scene.append(art);
+  // Lobby camera, rendered in Blender. Keep all door controls above the people.
+  const crowd=node('div',null,'visitors');
+  crowd.setAttribute('aria-hidden','true');
+  const stillPeople=new Image();
+  stillPeople.alt='';
+  stillPeople.src=assets[base+'visitors.webp'];
+  const people=node('video');
+  people.playsInline=true;people.muted=true;people.defaultMuted=true;
+  people.loop=true;people.disablePictureInPicture=true;
+  people.preload='none';
+  crowd.append(stillPeople,people);
+  scene.append(crowd);
+  // Coordinates are shared by the 1600-wide lobby views. Keep the visitors
+  // behind the wooden handrail, the two layers of glass and the front posts.
+  const bridge=node('canvas',null,'skywalk');
+  bridge.width=1760;bridge.height=232;
+  bridge.setAttribute('aria-hidden','true');
+  scene.append(bridge);
+  const brush=bridge.getContext('2d'),cast=new Image();
+  let raf=0,elapsed=0,lastTick=0,painted=-1;
+  function paintSkywalk(t){
+    if(!brush || !cast.naturalWidth)return;
+    brush.setTransform(2,0,0,2,-720,-470);
+    brush.clearRect(360,235,880,116);
+    function visitor(column,row,x,feet,h,alpha){
+      const w=h*.6;
+      brush.globalAlpha=alpha;
+      brush.drawImage(cast,144*column,240*row,144,240,x-w/2,feet-.92*h,w,h);
+    }
+    // Compose the photograph, look down at it and lift the phone again.
+    const phase=t%10;
+    const blend=Math.min(1,Math.max(0,(phase-3.4)/2.4),Math.max(0,(9.6-phase)/2.4));
+    visitor(1,Math.round(19*blend),639,354,107,1);
+    function cross(column,offset,speed,dir,feet,h,cycle){
+      const d=(offset+t*speed)%1030;
+      if(d>866)return;
+      const x=dir>0?361+d:1227-d;
+      const opacity=Math.min(1,d/35,(866-d)/35);
+      visitor(column,Math.floor(((t/cycle)%1)*20),x,feet,h,opacity);
+    }
+    cross(2,246,54,-1,353,101,1.16);
+    cross(0,78,62,1,348,103,1.02);
+    brush.globalAlpha=1;
+    brush.globalCompositeOperation='destination-out';
+    brush.fillStyle='rgba(0,0,0,.24)';
+    brush.fillRect(360,291,880,60);
+    brush.fillStyle='#000';
+    const cut=(x,y,u,v,w)=>{
+      brush.strokeStyle='#000';brush.lineWidth=w;brush.beginPath();
+      brush.moveTo(x,y);brush.lineTo(u,v);brush.stroke();
+    };
+    cut(360,289.5,1224,291.7,3.35);
+    for(const post of [460.7,571.9,682.9,793.9,904.4,1015.1,1125.2])cut(post,235,post,351,4.4);
+    for(let i=0;i<22;i++){
+      const x=359.5+40.55*i-.0085*i*i;
+      cut(x,290,x,351,1.8);
+    }
+    cut(360,346.6,1224,348.2,5.4);
+    brush.fillRect(360,348,880,4);
+    brush.globalCompositeOperation='source-over';
+  }
+  function skyTime(now){
+    if(lastTick)elapsed+=Math.min(90,now-lastTick);
+    lastTick=now;
+    if(now-painted>=32){paintSkywalk(elapsed/1000);painted=now}
+    raf=requestAnimationFrame(skyTime);
+  }
+  function syncBridge(){
+    cancelAnimationFrame(raf);lastTick=0;
+    if(signal.aborted||document.hidden||moving||!cast.naturalWidth)return;
+    if(!motion.enabled)elapsed=0;
+    paintSkywalk(elapsed/1000);
+    if(motion.enabled)raf=requestAnimationFrame(skyTime);
+  }
+  cast.addEventListener('load',syncBridge,{signal});
+  cast.src=assets[base+'skywalk.webp'];
+  motion.onChange(syncBridge,{signal});
+  document.addEventListener('visibilitychange',syncBridge,{signal});
+  signal.addEventListener('abort',()=>cancelAnimationFrame(raf),{once:true});
+
+  function syncVisitors(){
+    if(signal.aborted || moving || document.hidden || !motion.enabled){
+      people.pause();
+      if(!motion.enabled)crowd.classList.remove('running');
+      return;
+    }
+    if(!people.hasAttribute('src'))people.src=assets[base+'visitors.mp4'];
+    people.play().catch(()=>crowd.classList.remove('running'));
+  }
+  people.addEventListener('playing',()=>{
+    if(motion.enabled && !signal.aborted && !moving)crowd.classList.add('running');
+  },{signal});
+  people.addEventListener('error',()=>crowd.classList.remove('running'),{signal});
+  motion.onChange(syncVisitors,{signal});
+  document.addEventListener('visibilitychange',syncVisitors,{signal});
+  signal.addEventListener('abort',()=>{
+    people.pause();window.localRekikura?.releaseVideo?.(people.src);people.removeAttribute('src');people.load();
+    bridge.width=bridge.height=0;
+  },{once:true});
+
+  viewport.append(scene);
+  frame.append(node('h1','エントランス','sr'),viewport,status,left,right,welcome,sheet);
+  function position() {
+    if (!selected || sheet.hidden || touched || portrait.matches || innerHeight < 530) return;
+    const rect=selected.getBoundingClientRect();
+    const x=rect.left+rect.width/2;
+    const half=sheet.offsetWidth/2;
+    const anchor=Math.min(innerWidth-half-14,Math.max(half+14,x));
+    sheet.style.setProperty('--x',anchor+'px');
+    sheet.style.setProperty('--y',Math.max(10,rect.top-sheet.offsetHeight-14)+'px');
+    sheet.style.setProperty('--tail',(x-anchor)+'px');
+  }
+  function clear() {
+    if(moving) return;
+    selected?.removeAttribute('data-selected');
+    selected=null;
+    sheet.hidden=true;
+    sheet.replaceChildren();
+    touched=false;
+    welcome.hidden=false;
+  }
+  function center(smooth=false) {
+    const fraction=panIndex<0 ? 0 : panIndex>0 ? 1 : .489;
+    viewport.scrollTo({left:scene.offsetWidth*fraction-viewport.clientWidth/2,behavior:smooth && motion.enabled ? 'smooth' : 'instant'});
+    left.hidden=!portrait.matches || panIndex===-1;
+    right.hidden=!portrait.matches || panIndex===1;
+  }
+  function pan(dir) {
+    clear();
+    panIndex=Math.max(-1,Math.min(1,panIndex+dir));
+    remembered.pan=panIndex;
+    center(true);
+  }
+  function layout(){
+    clear();
+    const tall=innerWidth*9 < innerHeight*16;
+    const file = tall?'square.webp':innerWidth*devicePixelRatio<=1340?'compact.webp':'atrium.webp';
+    scene.classList.toggle('tall',tall);
+    scene.querySelectorAll('.portal').forEach(door=>alignDoor(door,tall));
+    if (art.dataset.file!==file) {
+      art.dataset.file=file;
+      art.src=assets[base+(file==='compact.webp'?'atrium.webp':file)];
+    }
+    welcome.textContent=portrait.matches?'入口をタップして施設を選べます':matchMedia('(pointer: coarse)').matches?'行きたい施設の入口をタップしてください':'行きたい施設の入口を選んでください';
+    center();
+  }
+  // The film and still share the same camera endpoint. Portrait uses its own lens.
+  let pending;
+  function release(){
+    if(pending?.clip){
+      const v=pending.clip;
+      v.pause();
+      window.localRekikura?.releaseVideo?.(v.src);v.removeAttribute('src');
+      v.load();
+      v.remove();
+    }
+    if(pending?.detail&&!pending.detail.complete)pending.detail.removeAttribute("src");
+    pending=null;
+  }
+  signal.addEventListener('abort',release,{once:true});
+  motion.onChange(()=>{if(!motion.enabled)release()},{signal});
+  function warm(id){
+    if(!motion.enabled || signal.aborted)return;
+    const phone=portrait.matches;
+    if(pending?.id===id && pending.phone===phone)return pending;
+    release();
+    const detail=new Image();
+    detail.alt='';
+    detail.className='approach detail';
+    const file=(phone?'phone-':'close-')+id+'.webp';
+    detail.src=assets[base+file];
+    const still=detail.decode().then(()=>detail).catch(()=>null);
+    let clip;
+    if(!phone && !navigator.connection?.saveData){
+      clip=node('video',null,'approach ride');
+      clip.setAttribute('aria-hidden','true');
+      clip.playsInline=true;
+      clip.muted=true;
+      clip.disablePictureInPicture=true;
+      clip.preload='auto';
+      clip.src=assets[base+'ride-'+id+'.mp4'];
+    }
+    pending={id,phone,clip,still,detail};
+    return pending;
+  }
+  function playRide(clip,id){
+    return new Promise(resolve=>{
+      let timer,started=false,done=false;
+      function finish(){
+        if(done)return;
+        done=true;
+        clearTimeout(timer);
+        clip.pause();
+        signal.removeEventListener('abort',finish);
+        resolve(started);
+      }
+      signal.addEventListener('abort',finish,{once:true});
+      for(const event of ['ended','error','emptied'])clip.addEventListener(event,finish,{once:true});
+      timer=setTimeout(finish,630);
+      clip.style.opacity=0;
+      frame.append(clip);
+      clip.playbackRate=id==='cinema'?1.1:1;
+      clip.addEventListener('playing',()=>{
+        if(done || signal.aborted)return;
+        started=true;
+        clearTimeout(timer);
+        timer=setTimeout(finish,1500);
+        clip.style.opacity=1;
+        void motion.play(clip,[{opacity:0},{opacity:1}],{duration:95},signal);
+      },{once:true});
+      clip.play().catch(finish);
+    });
+  }
+  async function approach(id){
+    const item=warm(id);
+    if(!item)return;
+    const played=item.clip && await playRide(item.clip,id);
+    if(signal.aborted || !motion.enabled)return;
+    const still=await Promise.race([item.still,new Promise(resolve=>setTimeout(()=>resolve(null),played?90:540))]);
+    if(signal.aborted || !motion.enabled)return;
+    if(still){
+      frame.append(still);
+      await motion.play(still,[{opacity:0},{opacity:1}],{duration:played?70:235},signal);
+    }
+    const hold=played?(id==='cinema'?180:285):still?450:0;
+    await motion.play(frame,[{opacity:1},{opacity:0}],{delay:hold,duration:145,fill:'forwards'},signal);
+  }
+  async function enter(event,f){
+    if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+    event.preventDefault();
+    if(moving)return;
+    moving=true;
+    prefetch(f);void RK.room(f.id,modules,assets).catch(()=>{});
+    syncBridge();
+    people.pause();
+    frame.classList.add('departing');
+    try{await approach(f.id)}
+    finally{if(!signal.aborted)location.hash=routeTo(f.id)}
+  }
+
+  function describe(f,door,touch=false) {
+    if(moving) return;
+    clear();
+    touched=touch;
+    selected=door;
+    door.dataset.selected='true';
+    welcome.hidden=true;
+    sheet.classList.toggle('touch',touch);
+    const title=node('b',f.name);
+    sheet.replaceChildren(title,node('p',f.description));
+    if(touch){
+      const go=link(f.name+'に入る',routeTo(f.id),'enter');
+      go.addEventListener('click',event=>enter(event,f));
+      const dismiss=button('×',clear,'dismiss');
+      dismiss.setAttribute('aria-label','施設の説明を閉じる');
+      sheet.append(go,dismiss);
+    }
+    sheet.hidden=false;
+    position();
+    warm(f.id);
+  }
+  for (const f of museum.facilities) {
+    if(!wide[f.id] || f.state!=='open') continue;
+    const door=link('',routeTo(f.id),'portal');
+    door.dataset.room=f.id;
+    door.setAttribute('aria-label',f.name+'に入る');
+    const glass=node('span',null,'lobby-frame');
+    glass.setAttribute('aria-hidden','true');
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('preserveAspectRatio','none');
+    svg.append(document.createElementNS(svg.namespaceURI,'path'));
+    glass.append(svg);
+    door.append(glass);
+    door.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')describe(f,door)});
+    door.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse' && !touched && selected===door)clear()});
+    door.addEventListener('pointerdown',e=>{pointer=e.pointerType});
+    door.addEventListener('focus',()=>{
+      if(pointer==='touch' || pointer==='pen') return;
+      if(portrait.matches && door.matches(':focus-visible')){
+        panIndex=f.id==='library'?-1:f.id==='cinema'?1:0;
+        center();
+      }
+      describe(f,door);
+    });
+    door.addEventListener('blur',()=>{if(!touched && selected===door)clear()});
+    door.addEventListener('click',e=>{
+      const tap=e.detail!==0 && ['touch','pen'].includes(e.pointerType || pointer);
+      pointer=null;
+      if(tap){e.preventDefault();describe(f,door,true)}
+      else enter(e,f);
+    });
+    scene.append(door);
+  }
+  function resetView(event){
+    if(moving) return;
+    event.preventDefault();
+    clear();
+    panIndex=remembered.pan=0;
+    center(true);
+  }
+  for(const el of document.querySelectorAll('.brand,#home')) el.addEventListener('click',resetView,{signal});
+  let gesture;
+  viewport.addEventListener('pointerdown',e=>{
+    if(!e.target.closest('.portal'))clear();
+    if(portrait.matches && e.isPrimary)gesture=[e.clientX,e.clientY];
+  });
+  viewport.addEventListener('pointercancel',()=>{gesture=null;pointer=null});
+  viewport.addEventListener('pointerup',e=>{
+    if(!gesture) return;
+    const dx=e.clientX-gesture[0], dy=e.clientY-gesture[1];
+    gesture=null;
+    if(Math.abs(dx)>38 && Math.abs(dx)>Math.abs(dy)*1.5) {
+      pan(dx<0?1:-1);
+      pointer=null;
+      const suppress=event=>{event.preventDefault();event.stopImmediatePropagation()};
+      viewport.addEventListener('click',suppress,{once:true,capture:true});
+      setTimeout(()=>viewport.removeEventListener('click',suppress,true),340);
+    }
+  });
+  document.addEventListener('keydown',e=>{pointer=null;if(e.key==='Escape') clear()},{signal});
+  document.addEventListener('pointerdown',e=>{if(!frame.contains(e.target))clear()},{signal});
+  window.addEventListener('resize',layout,{signal});
+  layout();
+  try {await art.decode()} catch(err) {
+    if (!signal.aborted && !art.naturalWidth) { if (art.complete) throw err; await art.decode(); }
+  }
+  if(signal.aborted)return;
+  root.replaceChildren(frame);
+  syncVisitors();
+  center();
+  // When rotating a phone, a slow or failed second request must leave navigation available.
+  art.addEventListener('error',()=>{if(!signal.aborted){frame.classList.add('art-error');welcome.textContent='施設ナビから行き先を選べます'}});
+  art.addEventListener('load',()=>frame.classList.remove('art-error'));
+}
+
+
+return {mount};})();
+
+modules["facilities/shop/page.js"]=(()=>{
+// この施設の画面を作り込むときは、この関数から開始します。
+const { renderRoom }=modules["shared/room.js"];
+
+function mount(context) {
+  renderRoom(context);
+}
+
+return {mount};})();
+
+modules["facilities/food-court/page.js"]=(()=>{
+// この施設の画面を作り込むときは、この関数から開始します。
+const { renderRoom }=modules["shared/room.js"];
+
+function mount(context) {
+  renderRoom(context);
+}
+
+return {mount};})();
+
+modules["facilities/amusement-park/page.js"]=(()=>{
+// この施設の画面を作り込むときは、この関数から開始します。
+const { renderRoom }=modules["shared/room.js"];
+
+function mount(context) {
+  renderRoom(context);
+}
+
+return {mount};})();
+
+modules["app.js"]=(()=>{
+const { request, parseMuseum, parseCatalog, readRoute, routeTo }=modules["shared/data.js"];
+const { createSettings }=modules["shared/settings.js"];
+const { createMotion }=modules["shared/motion.js"];
+const { createAudio }=modules["shared/audio.js"];
+const { node, link, button, message, createOverlay }=modules["shared/ui.js"];
+const { renderItem }=modules["shared/item.js"];
+
+const main = document.querySelector('#main'), nav = document.querySelector('#navigate');
+const locationName = document.querySelector('#location'), announcer = document.querySelector('#announcer');
+const settings = createSettings(), motion = createMotion(settings), audio = createAudio(settings), dialog = createOverlay();
+// The mesh and four texture maps come from the original Blender model.
+// The export uses one static triangle primitive per part, in metres, Y up.
+function createLobbyGuide(motion){
+ let T; const ask=document.querySelector('#doraAsk'), chat=document.querySelector('#doraChat'),
+ stage=ask.querySelector('.doraStage'), canvas=stage.querySelector('.doraLive'), still=stage.querySelector('img'),
+ reflection=stage.querySelector('.doraReflection'), rc=reflection.getContext('2d');
+ let renderer,scene,camera,pose,last=0,seconds=0,raf=0,running=false,failed=false,ready=false,aimX=0,aimY=0,gaze=0,pitch=0;
+ const smooth=(a,b,x)=>{const u=Math.max(0,Math.min(1,(x-a)/(b-a)));return u*u*(3-2*u)};
+ const bell=(v,a,b,c,d)=>smooth(a,b,v)*(1-smooth(c,d,v));
+ function fallback(){
+  failed=true;ready=false;stage.classList.remove('isLive');cancelAnimationFrame(raf);
+  const path=motion.enabled?still.dataset.wave:still.dataset.still;if(still.getAttribute('src')!==assets[path])still.src=assets[path];
+ }
+ function resize(){
+  if(!ready||!running)return;
+  const height=Math.min(680,Math.max(236,Math.round(stage.clientHeight*Math.min(2.4,Math.max(1.6,devicePixelRatio*1.22)))));
+  if(height!==canvas.height)renderer.setSize(Math.round(height*.96),height,false);
+  draw();
+ }
+ function sync(){
+  cancelAnimationFrame(raf);last=0;
+  if(failed){fallback();return}
+  if(ready && running && !document.hidden){
+   resize();if(motion.enabled&&!chat.open)raf=requestAnimationFrame(frame);
+  }
+ }
+ function frame(now){
+  if(!running||document.hidden||!motion.enabled||failed||chat.open)return;
+  if(!last||now-last>=31){
+   const dt=last?Math.min(.1,(now-last)/1000):0;last=now;seconds+=dt;
+   gaze+=(aimX-gaze)*(1-Math.exp(-dt*4));pitch+=(aimY-pitch)*(1-Math.exp(-dt*4));
+   draw();
+  }
+  raf=requestAnimationFrame(frame);
+ }
+ function draw(){
+  pose(motion.enabled?seconds:5.25,motion.enabled?gaze:0,motion.enabled?pitch:0);
+  renderer.render(scene,camera);
+  rc.clearRect(0,0,reflection.width,reflection.height);
+  rc.drawImage(canvas,0,0,reflection.width,reflection.height);
+ }
+ async function init(){
+  if(!canvas.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true}))throw Error('WebGL 2');
+  const [,raw]=await Promise.all([RK.three(),RK.binary('facilities/entrance/guide.glb')]);T=window.THREE;
+  renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'low-power'});
+  renderer.setClearColor(0,0);renderer.outputColorSpace=T.SRGBColorSpace;
+  scene=new T.Scene();
+  camera=new T.OrthographicCamera(-2.616,2.616,2.725,-2.725,.1,60);
+  camera.position.set(0,4.05,15);camera.lookAt(0,2.5,0);
+  scene.add(new T.HemisphereLight(0xfff8f0,0xe7dccc,1.72));
+  function sun(color,power,x,y,z){const light=new T.DirectionalLight(color,power);light.position.set(x,y,z);scene.add(light)}
+  sun(0xffefcf,2.02,-4,6,4);sun(0xc1e6ff,2.55,-3,4,-4);sun(0xffdfb2,1.15,4,2,-3);sun(0xe3f5ff,.68,2,1,4);
+  const bytes=new Uint8Array(raw);
+  const read=new DataView(bytes.buffer),end=20+read.getUint32(12,true);
+  const g=JSON.parse(new TextDecoder().decode(bytes.subarray(20,end)));
+  const start=end+8;
+  function attribute(id){
+   const a=g.accessors[id],v=g.bufferViews[a.bufferView],n={SCALAR:1,VEC2:2,VEC3:3}[a.type];
+   const ArrayType={5123:Uint16Array,5125:Uint32Array,5126:Float32Array}[a.componentType];
+   return new T.BufferAttribute(new ArrayType(bytes.buffer,start+(v.byteOffset||0)+(a.byteOffset||0),a.count*n),n);
+  }
+  let face;
+  const maps=await Promise.all(g.images.map(async info=>{
+   const part=g.bufferViews[info.bufferView],p=start+(part.byteOffset||0);
+   const url=URL.createObjectURL(new Blob([bytes.subarray(p,p+part.byteLength)],{type:info.mimeType}));
+   const img=new Image();img.src=url;try{await img.decode()}finally{URL.revokeObjectURL(url)}
+   let tex;
+   if(info.name.includes('Face')){
+    face=expressions(img);tex=new T.CanvasTexture(face.map);face.texture=tex;
+   }else tex=new T.Texture(img);
+   tex.flipY=false;tex.colorSpace=T.SRGBColorSpace;tex.needsUpdate=true;return tex;
+  }));
+  const group=(parent,x=0,y=0,z=0)=>{const o=new T.Group();parent.add(o);o.position.set(x,y,z);return o};
+  const shoulderRise=0.135;
+  const hero=group(scene), torso=group(hero,0,.67,0), head=group(torso,0,1.26,.146),
+   palm=group(torso,-.997,.446+shoulderRise,.068),left=group(torso,.91,.81+shoulderRise,0);
+  let cloth,original,weights,arm;
+  for(const node of g.nodes){
+   const name=node.name, a=g.meshes[node.mesh].primitives[0],geo=new T.BufferGeometry(), attrs=a.attributes;
+   const p=attribute(attrs.POSITION);
+   geo.setAttribute('position',p);geo.setAttribute('normal',attribute(attrs.NORMAL));
+   if(attrs.TEXCOORD_0!==undefined)geo.setAttribute('uv',attribute(attrs.TEXCOORD_0));
+   geo.setIndex(attribute(a.indices));
+   const mat=g.materials[a.material].pbrMetallicRoughness;
+   const material=new T.MeshStandardMaterial({color:mat.baseColorFactor?new T.Color().fromArray(mat.baseColorFactor):new T.Color(1,1,1),
+    map:mat.baseColorTexture?maps[g.textures[mat.baseColorTexture.index].source]:null,roughness:Math.max(.51,mat.roughnessFactor),metalness:0,vertexColors:true});
+   const shade=new Float32Array(p.count*3);
+   for(let i=0;i<p.count;i++){
+    const y=p.getY(i), x=Math.abs(p.getX(i));
+    let v=1;
+    if(name.includes('シャツ'))v=1-.52*smooth(1.31,1.93,y+x*.19);
+    if(name.includes('パンツ'))v=1-.26*smooth(.8,1.03,y);
+    if(name.includes('うで'))v=1-.34*smooth(1.23,1.51,y-shoulderRise);
+    if(name.includes('あし'))v=.73;
+
+    if(name.includes('くつ'))v=.54+.46*smooth(.01,.24,y);
+    if(name.includes('角'))v=.68+.32*smooth(3.86,4.17,y);
+    if(name.includes('頭'))v=.78+.22*smooth(1.90,2.57,y);
+    shade.fill(v,3*i,3*i+3);
+   }
+   geo.setAttribute('color',new T.BufferAttribute(shade,3));
+   const mesh=new T.Mesh(geo,material);mesh.name=name;mesh.frustumCulled=false;
+   const parent=/頭|角/.test(name)?head:name.endsWith('・左')&&/うで|てのひら/.test(name)?left:/シャツ|うで/.test(name)?torso:name==='てのひら・右'?palm:hero;
+   parent.add(mesh);mesh.position.copy(parent.position).negate();
+   if(parent!==torso&&parent!==hero)mesh.position.y-=.67;
+   if(name==='うで・右')arm=geo;
+   if(name==='てのひら・右'){
+    geo.translate(.997,-1.116-shoulderRise,-.068);geo.rotateY(1.14);geo.rotateX(-Math.PI);mesh.position.set(0,0,0);
+   }
+   if(name.includes('シャツ')){
+    cloth=geo;original=p.array.slice();weights=[];
+    for(let i=0;i<p.count;i++){
+     const w=smooth(.71,.99,-p.getX(i))*smooth(1.22,1.41,p.getY(i)-shoulderRise);
+     if(w>.001)weights.push([i,w]);
+    }
+   }
+  }
+  // Rebuild the cross sections of the posed arm along a bent centre line.
+  // The elbow stays at the side while the palm turns outwards to greet the visitor.
+  const V=T.Vector3, clamp=T.MathUtils.clamp;
+  const rim=new V(),normal=new V(),axis=new V(),tmp=new V(),wrist=new V(),elbow=new V(),sleeve=new V();
+  const positions=arm.attributes.position, rings=Array.from({length:29},()=>[]);
+  for(let i=0;i<positions.count;i++){
+   const k=clamp(Math.round((1.58+shoulderRise-positions.getY(i))*28/.52),0,28),u=k/28;
+   rings[k].push([i,positions.getX(i)+.953+.044*Math.sin(u*1.57),positions.getZ(i)-.068*u]);
+  }
+  const path=Array.from({length:29},()=>new V());
+  function bendArm(){
+   for(let k=0;k<=28;k++){
+    const u=k/28, s=2*u-1, d=.82;
+    const h=Math.abs(s)<d?(s*s+d*d)/(2*d):Math.abs(s);
+    path[k].copy(elbow).multiplyScalar(1-h).addScaledVector(sleeve,(h-s)*.5).addScaledVector(wrist,(h+s)*.5);
+   }
+   normal.set(0,0,1);
+   for(let k=0;k<=28;k++){
+    const p=path[k];
+    axis.subVectors(path[Math.min(k+1,28)],path[Math.max(0,k-1)]).normalize();
+    rim.crossVectors(normal,axis).normalize();normal.crossVectors(axis,rim).normalize();
+    for(const [i,dx,dz] of rings[k]){
+     tmp.copy(p).addScaledVector(rim,dx).addScaledVector(normal,dz);
+     positions.setXYZ(i,tmp.x,tmp.y,tmp.z);
+    }
+   }
+   positions.needsUpdate=true;arm.computeVertexNormals();
+  }
+  // Seat the chin directly on the shirt. The upper edge follows the underside
+  // of the jaw so a head tilt never pulls a neck into view.
+  const jaw=scene.getObjectByName('頭・ほっぺ'), jp=jaw.geometry.attributes.position;
+  const lower=Array.from({length:jp.count},(_,i)=>jp.getY(i)<2.55?new V():null), tris=[];
+  const idx=jaw.geometry.index.array;
+  for(let i=0;i<idx.length;i+=3){
+   const a=lower[idx[i]],b=lower[idx[i+1]],c=lower[idx[i+2]];
+   if(a&&b&&c)tris.push([a,b,c]);
+  }
+  const coord=(x)=>Math.max(0,Math.min(31,Math.floor((x+1.6)*10)));
+  const cells=Array.from({length:1024},()=>[]),p=cloth.attributes.position, fit=[];
+  for(let i=0;i<p.count;i++)if(p.getY(i)>1.78)fit.push(i);
+  function seatHead(){
+   head.updateMatrix();
+   const m=head.matrix;
+   let y0=Infinity;
+   for(let i=0;i<lower.length;i++){
+    const v=lower[i];if(!v)continue;
+    v.fromBufferAttribute(jp,i).add(jaw.position).applyMatrix4(m);y0=Math.min(y0,v.y);
+   }
+   const shift=1.922-.67-y0;
+   head.position.y+=shift;
+   if(changed){
+    for(const bin of cells)bin.length=0;
+    for(const i of fit)cells[coord(p.getX(i))*32+coord(p.getZ(i))].push(i);
+   }
+   for(const i of fit)p.setY(i,relaxed[i]);
+   for(const [a,b,c] of tris){
+    const x1=b.x-a.x,x2=c.x-a.x,z1=b.z-a.z,z2=c.z-a.z,det=x1*z2-x2*z1;
+    if(Math.abs(det)<1e-9)continue;
+    const minX=coord(Math.min(a.x,b.x,c.x)), maxX=coord(Math.max(a.x,b.x,c.x)),
+      minZ=coord(Math.min(a.z,b.z,c.z)), maxZ=coord(Math.max(a.z,b.z,c.z));
+    for(let ix=minX;ix<=maxX;ix++)for(let iz=minZ;iz<=maxZ;iz++)for(const i of cells[ix*32+iz]){
+     const x=p.getX(i)-a.x,z=p.getZ(i)-a.z,u=(x*z2-z*x2)/det,v=(z*x1-x*z1)/det;
+     if(u<0||v<0||u+v>1)continue;
+     const underside=a.y+(b.y-a.y)*u+(c.y-a.y)*v+shift+.67;
+     p.setY(i,Math.min(p.getY(i),underside-.004));
+    }
+   }
+   p.needsUpdate=true;cloth.computeVertexNormals();changed=false;
+  }
+  let oldArm=-1,changed=true;
+  const relaxed=new Float32Array(p.count);
+
+  pose=(time,yaw,nod)=>{
+   const t=time%8, tau=2*Math.PI, sin=Math.sin,cos=Math.cos;
+   const wave=bell(t,.22,.91,3.03,3.79);
+   const palmUp=bell(t,.36,.99,2.97,3.63);
+   const sway=smooth(.82,1.13,t)*(1-smooth(2.75,3.12,t));
+   const beat=(t-.94)*tau*1.52;
+   const hello=sway*sin(beat), laugh=bell(t,.59,1.09,2.61,3.25),other=bell(t,5.55,6.06,6.76,7.25);
+   const joy=laugh+.91*other,breath=sin(t*tau/4),bounce=joy*(.5+.5*cos(t*tau*2.5));
+   hero.rotation.y=-.265+.025*sin(t*tau/8)+.11*wave;
+   torso.rotation.z=.04*wave+.011*sin(t*tau/4)-other*.035;
+   torso.position.y=.67+.012*breath+.031*bounce;
+   torso.scale.y=1+.009*breath+.01*bounce;
+   head.rotation.order='YXZ';
+   head.rotation.y=.085+.047*sin(t*tau/8)+.04*wave+.13*yaw;
+   head.rotation.x=-.062-.047*joy+.022*breath+.03*bounce+.056*nod;
+   head.rotation.z=-.025+.03*sin(t*tau/4)-.11*wave+.142*other+.013*hello;
+   left.rotation.z=.004+.009*breath+.034*wave;left.rotation.x=-.025*wave;
+   const lift=.47*wave;
+   if(Math.abs(lift-oldArm)>.001){
+    const p=cloth.attributes.position;
+    for(const [i,w] of weights){
+     const x=original[i*3]+.695,y=original[i*3+1]-(1.724+shoulderRise),ang=lift*w;
+     p.setXYZ(i,-.695+x*cos(ang)+y*sin(ang)-.038*wave*w,(1.724+shoulderRise)-x*sin(ang)+y*cos(ang),original[i*3+2]+.154*w*wave);
+    }
+    oldArm=lift;changed=true;
+    for(const i of fit)relaxed[i]=Math.abs(original[i*3])<.71?original[3*i+1]:p.getY(i);
+   }
+   seatHead();
+   sleeve.set(-.953-.025*wave,1.58+shoulderRise+.021*wave,.14*wave);
+   elbow.set(-.996-.268*wave,1.30+shoulderRise+.105*wave,.035+.238*wave);
+   const arc=sin(Math.PI*palmUp);
+   wrist.set(-.997-.276*palmUp-.09*hello-.175*arc,
+    1.116+shoulderRise+.677*palmUp-.017*hello*hello,.068+.493*palmUp+.196*arc);
+   bendArm();
+   // The thumb points toward the cheek. Keep the open hand facing the viewer.
+   palm.position.copy(wrist);palm.position.y-=.67;
+   palm.rotation.order='ZXY';
+   palm.rotation.set(Math.PI*(1-palmUp)+.04*palmUp,
+    1.14*(1-palmUp)+.145*palmUp+.08*hello,
+    .02+.462*sway*sin(beat-.32)+.32*arc);
+   palm.scale.setScalar(1+.043*palmUp);
+   const blink=Math.max(bell(t,3.89,3.97,4.0,4.1),bell(t,7.51,7.59,7.62,7.73),bell(t,1.5,1.76,2.07,2.29),bell(t,5.94,6.14,6.54,6.8));
+   face.paint(joy*(.83+.17*bounce),blink);
+  };
+
+  ready=true;stage.classList.add('isLive');sync();
+ }
+ // Redraw the expression in the front UV island. The rest of the packed texture stays intact.
+ function expressions(image){
+  const map=document.createElement('canvas');map.width=1024;map.height=512;
+  const c=map.getContext('2d'),ink='#202019';let lastKey='';
+  return {map,paint(smile,blink){
+   const s=Math.round(smile*16)/16,b=Math.round(blink*9)/9,key=s+'|'+b;
+   if(key===lastKey)return;lastKey=key;
+   c.setTransform(1,0,0,1,0,0);c.drawImage(image,0,0,1024,512);
+   c.save();c.scale(512/280,512/205);c.translate(-25,-110);
+   c.lineCap='round';c.lineJoin='round';
+   const curve=(d,color,width,fill)=>{const p=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(p)}if(width){c.strokeStyle=color;c.lineWidth=width;c.stroke(p)}return p};
+   if(b){
+    for(let i=0;i<2;i++){
+     c.save();if(i){c.translate(330,0);c.scale(-1,1)}
+     c.save();c.clip(new Path2D('M97 160H161V224 C143 225 129 232 120 241L114 240L97 232Z'));
+     c.fillStyle='#5bac39';c.fillRect(97,160,65,82);
+     if(b<.92){
+      c.drawImage(image,(99-25)*1024/280,(161-110)*1024/205,59*1024/280,78*1024/205,99,161+43*b,59,78*(1-b));
+     }
+     c.restore();
+     if(b>.58)curve('M108 207 Q129 '+(207-29*b)+' 149 207',ink,6*b);
+     c.restore();
+    }
+    curve('M122 241 C126 234 131 230 139 226.3 C155 218.9 175 218.9 191 226.3 C199 230 204 234 208 241',null,0,'#61af3c');
+    curve('M117.6 253.6 C120.4 242.2 125.1 232.4 139 226.3 C155 218.9 175 218.9 191 226.3 C205 232.4 209.6 242.2 212.4 253.6',ink,2.5);
+   }
+   if(s){
+    // The two mouth corners stay in place as the jaw opens.
+    curve('M127.2 266.8 C149 279.1 180.8 279.2 202.8 266.8','#61af3c',4.5);
+    const y=279.1-18*s;
+    const path=curve('M128 266.8 C149 '+y+' 181 '+y+' 202 266.8 C184 '+(279.2+22*s)+' 146 '+(279.2+22*s)+' 128 266.8Z',ink,0,'#662535');
+    c.save();c.clip(path);c.fillStyle='#fa827e';c.beginPath();c.ellipse(165,279+15*s,27,12,0,0,2*Math.PI);c.fill();c.restore();
+    c.strokeStyle=ink;c.lineWidth=2.8;c.stroke(path);
+   }
+   c.restore();this.texture.needsUpdate=true;
+  }};
+ }
+ function hideHint(){delete ask.dataset.pointing}
+ ask.addEventListener('pointerenter',e=>{
+  if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
+  if(!chat.open)ask.dataset.pointing='yes';
+  if(motion.enabled&&seconds%8>3.7)seconds=.3;
+ });
+ ask.addEventListener('pointerleave',hideHint);
+ ask.addEventListener('pointercancel',hideHint);
+ ask.addEventListener('click',hideHint);
+ window.addEventListener('blur',hideHint);
+ document.addEventListener('pointermove',e=>{
+  if(!running||e.pointerType!=='mouse'||!motion.enabled)return;
+  const r=stage.getBoundingClientRect();
+  aimX=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width*.5)/innerWidth*2+.55));
+  aimY=Math.max(-1,Math.min(1,(e.clientY-r.top-r.height*.4)/innerHeight*2+.42));
+ },{passive:true});
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()});
+ canvas.addEventListener('webglcontextrestored',()=>{if(pose){failed=false;ready=true;stage.classList.add('isLive');sync()}});
+ document.addEventListener('visibilitychange',sync);
+ window.addEventListener('resize',resize);
+ new ResizeObserver(()=>{if(stage.clientHeight)resize()}).observe(stage);
+ chat.addEventListener('close',()=>{seconds=5.46;sync()});
+ motion.onChange(sync);
+ let started=false;
+ return signal=>{
+  running=true;seconds=0;aimX=aimY=gaze=pitch=0;
+  signal.addEventListener('abort',()=>{running=false;hideHint();cancelAnimationFrame(raf)},{once:true});
+  if(!started){started=true;init().catch(e=>{console.warn('どらごん太の3D表示',e);fallback()})}else sync();
+ };
+}
+
+
+const appearGuide=createLobbyGuide(motion);
+
+const memories = new Map(), previews = new Map();
+let museum, items, active, currentId, entered = false;
+function prefetch(facility) {
+  if (facility.state !== 'open') return;
+  for (const path of facility.previewImages) {
+    if (previews.has(path)) continue;
+    if(previews.size>=2)previews.delete(previews.keys().next().value);
+    const image = new Image(); previews.set(path,image);
+    image.decoding='async';image.fetchPriority='low';image.onerror = () => previews.delete(path); image.src = assets[path] || path;
+  }
+}
+function showSettings() {
+  dialog.open('設定',(body,signal) => {
+    const hasMusic = museum?.facilities.some(f => f.bgm);
+    const hasEffects = Object.values(museum?.effects || {}).some(Boolean);
+    const rows = [
+      ['bgm','館内BGM',hasMusic ? '各施設の音楽。水槽の鑑賞モードでは休止' : '音源は準備中です'],
+      ['sfx','効果音',hasEffects ? '水槽の環境音・入館音・本をめくる音など' : '効果音は準備中です'],
+      ['motion','アニメーション','施設移動・来館者・本を開く演出']
+    ];
+    const feedback = node('p','','feedback'); feedback.setAttribute('role','status');
+    for (const [key,label,note] of rows) {
+      const row = node('label',null,'setting-row');
+      const copy = node('span'); copy.append(node('b',label),node('small',note));
+      const input = node('input'); input.type='checkbox'; input.setAttribute('role','switch'); input.checked=settings.value[key];
+      input.setAttribute('aria-label',label);
+      input.addEventListener('change',() => {
+        const saved = settings.set(key,input.checked);
+        feedback.textContent = saved ? '設定を保存しました。' : 'この画面に反映しました。ブラウザの保存機能が使えません。';
+      });
+      settings.onChange(() => { input.checked=settings.value[key]; },{signal});
+      row.append(copy,input); body.append(row);
+    }
+    body.append(node('p','端末で「視差効果を減らす」が有効な場合も、演出を省略します。','fine'),feedback);
+  },document.querySelector('#settings'));
+}
+function showInfo(opener) {
+  dialog.open('インフォメーションセンター',body => {
+    body.append(node('h3','お問い合わせ'),node('p','サイト公開後、この案内所からお問い合わせを受け付ける予定です。'));
+    body.append(button('施設ナビを開く',showNav,'action subtle'));
+  },opener);
+}
+function chooseFacility(f) {
+  prefetch(f);
+  dialog.open(f.name,body => {
+    body.append(node('p',f.description));
+    const go = link(f.name + 'に入る',routeTo(f.id)); go.addEventListener('click',() => dialog.close());
+    body.append(go,button('施設一覧に戻る',showNav,'action subtle'));
+  });
+}
+function showNav() {
+  if (!museum) return;
+  dialog.open('施設ナビ',body => {
+    for (const f of museum.facilities.filter(f => f.state !== 'hidden')) {
+      const here = currentId === f.id;
+      const activeRoom = f.state === 'open' && !here;
+      const el = activeRoom ? button('',() => chooseFacility(f),'nav-row') : node('div',null,'nav-row muted');
+      el.append(node('span',f.name),node('small',here ? '現在地' : f.state === 'coming-soon' ? '準備中' : '›'));
+      el.firstElementChild.dataset.floor = (f.floor || 1) + 'F';
+      if (here) el.setAttribute('aria-current','location');
+      if (activeRoom) {
+        el.addEventListener('pointerenter',() => prefetch(f));
+        el.addEventListener('focus',() => prefetch(f));
+      }
+      body.append(el);
+    }
+    body.append(button('お問い合わせ・案内所',() => showInfo(nav),'action subtle'));
+  },nav);
+}
+document.querySelector('#settings').addEventListener('click',showSettings);
+nav.addEventListener('click',showNav);
+// Entrance guide. Use only data available in this copy of the museum.
+(()=>{
+const $=id=>document.getElementById(id), ask=$('doraAsk'), panel=$('doraChat'), log=$('doraLog'), body=log.parentElement,
+  options=$('doraOptions'), form=$('doraForm'), input=$('doraText'), send=form.querySelector('button');
+const icons={
+ map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',
+ fish:'M7 12Q14 2 22 12Q14 22 7 12L2 7v10l5-5M17 11h.2M13 7Q10 12 13 17',
+ film:'M3 5h18v14H3zM3 9h18M8 5v4M14 5v4M10 12l4 2-4 2z',
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ museum:'M2 9l10-6 10 6H2zM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20',
+ star:'M12 2l3 7 7 .6-5.3 4.8 1.7 7-6.4-3.9-6.4 3.9 1.7-7L2 9.6 9 9z'
+};
+const start=[['map','どんな施設があるの？'],['film','ニシン漁の話を聞きたい'],['fish','どんな魚がいるの？'],['museum','窓から見える岩は何？']];
+const more=[['museum','博物館の見どころは？'],['book','図書館で何が読める？'],['film','映画館の上映作品は？'],['fish','水族館に行きたい']];
+let records, lastFish, previous='';
+function loadGuide(){
+ if(!records)records=Promise.all(['aquarium','exhibits','timeline','local-program','local-books'].map(async k=>{
+  const path='./data/'+k+'.json';
+  return data[path] || await request(path,new AbortController().signal);
+ })).catch(()=>{records=null;return []});
+ return records;
+}
+function respond(q,[a,x,t,p,b]){
+ const n=q.normalize('NFKC').toLowerCase().replace(/[\s!?。、・「」『』]/g,'').replace(/鰊|鯡|にしん/g,'ニシン').replace(/ふくろま|フクロマ/g,'袋澗');
+ const has=re=>re.test(n), rooms=museum.facilities.filter(f=>f.state==='open'&&f.id!=='entrance');
+ const room=id=>rooms.find(f=>f.id===id), dest=(id,label,item)=>[label||(room(id)?.name+'へ'),id,item];
+ const tour=rooms.map(r=>dest(r.id)), art=dest('museum'), tank=dest('aquarium'), cine=dest('cinema'), lib=dest('library');
+ const film=i=>dest('cinema','「'+p.films[i].title+'」を見る',p.films[i].id);
+ const book=i=>dest('library','『'+b.books[i].title+'』を読む',b.books[i].id);
+ const reply=(msg,links=[],choices=[],topic='')=>{previous=topic;return [msg,links,choices]};
+ const menu=(msg)=>reply(msg,[],more);
+ const pick=(...arr)=>arr.map(label=>['star',label]);
+ const guide=()=>menu('1階には、図書館・博物館・アクアリウム・映画館があるよ。\n気になる場所を選んでね！');
+ if(has(/ありがとう|ありがと|助かった|またね/))return reply('こちらこそ、ありがとう！ レキクラをゆっくり楽しんでね。',[],start);
+ if(has(/^(どらごん太|ドラゴン太|どらごんた)(って|は|の誕生|のこと|について|$)|君は|きみは|あなたは|名前は|だれ|誰です/)&&!has(/映画|動画|上映/))return reply('ぼくは、神恵内村のどらごん太！ レキクラの案内役だよ。村の年表には、1992年にぼくが誕生したことも載っているよ。',[art],pick('1992年に何があった？'));
+ if(has(/^(神恵内村?|かもえない)(村)?(について|って|はどんな|を教えて|$)|神恵内.*読み方/))return reply('神恵内村（かもえないむら）は、北海道の積丹半島にある海辺の村だよ。昔はニシン漁でにぎわったんだ。村の人の声や写真から、当時の暮らしをたどってみよう。',[cine,art,lib],pick('ニシン漁の話を聞きたい','村の魚は何？'));
+ if(has(/料金|無料|有料|お金|いくら|ログイン|登録/))return reply('レキクラは無料だよ。ログインもいらないから、好きな入口から入ってね。',[],more);
+ if(has(/設定|音量|音楽|bgm|音を|アニメーション|演出/))return reply('チャットを閉じて、右上の歯車を選んでね。音や動きの設定を変えられるよ。');
+ if(has(/問い合わせ|連絡先|連絡したい/))return reply('「施設ナビ」から「お問い合わせ・案内所」を開けるよ。今はまだお問い合わせの受け付けは始まっていないんだ。');
+ if(has(/2階|二階|ショップ|おみやげ|お土産|売店|買い物|食事|ごはん|食堂|フード|ゲーム|遊園地|アミューズ|準備中/))return reply('2階のショップ、フードコート、アミューズメントパークは準備中だよ。今は1階の4施設を楽しめるよ。',[],more);
+ if(has(/使い方|操作|移動方法|入り方|入るには|戻り方|戻るには|スマホ/))return reply('入りたい施設の入口をクリックしてね。スマホなら左右にスワイプして、入口をタップしてから「入る」を選ぶよ。右上のホームでここに戻れるよ。',tour);
+ if(has(/窓岩|まどいわ|窓から|正面の岩|岩が|あの岩|見える岩|景色/))return reply('正面に見えるのは「窓岩（まどいわ）」だよ。二つの峰の下に、小さな窓みたいに海が見えるところがあるよ。見つけられるかな？',[tank],pick('神恵内湾の海が白くなるのはなぜ？'));
+ if(has(/見どころ|おすすめ|オススメ|お勧め|初めて|はじめて|どこから/)&&!has(/博物館|映画|図書|水族|アクア/))return reply('ぼくのおすすめはニシンをたどるコース！ 映画館で漁の話を聞いて、博物館で木造船を見てから、大水槽で泳ぐニシンを探してみてね。',[cine,art,tank]);
+ if(has(/どんな施設|施設一覧|行ける|何がある|なにがある|案内して|レキクラ|れきくら|何ができ|どこに行|館内案内|^施設|施設ナビ/)&&!has(/博物館|図書館|映画館|水族|アクア/))return guide();
+ const year=n.match(/(?:18|19|20)\d{2}|(?:明治|大正|昭和|平成)\d{1,2}/)?.[0];
+ if(t&&year&&!has(/広報|本を/)){
+  const ev=t.eras.flatMap(e=>e.events).filter(([y,j])=>[y,j].some(s=>s.split('年')[0]===year));
+  if(ev.length)return reply('博物館の年表から紹介するね。\n'+ev.map(([y,j,m])=>y+'（'+j+'） '+m).join('\n'),[art]);
+  if(year!=='2024')return reply('今の年表には、その年の項目が見つからなかったよ。例えば「1912年」と聞いてみてね。',[art]);
+ }
+ if(x&&has(/袋澗|袋間|ふくろ澗/))return reply('袋澗（ふくろま）は、'+x.exhibits[1].body.replace(/^袋澗は、/,'')+'\n博物館の模型で仕組みを見てみよう。',[art],pick('ニシン漁の木造船について教えて'));
+ if(x&&has(/木造船|漁船|舟|船の|船を|漁の船/))return reply(x.exhibits[0].body+'\n博物館では、木造船の模型を回して、櫂や縄の役割を調べられるよ。',[art],pick('袋澗って何？'));
+ if(x&&has(/未来|脱炭素|future|フューチャー/))return reply('博物館の「FUTURE MAP OF KAMOENAI」では、村の未来を考えられるよ。\n'+x.exhibits[2].body,[art]);
+ if(has(/博物館|はくぶつかん|museum|年表|村の歴史|模型|ジオラマ|展示物|歴史を/))return reply('博物館は正面の窓の左側だよ。ニシン漁の木造船、袋澗、未来の神恵内の模型と、村の年表を見られるよ。',[art],pick('袋澗って何？','1912年に何があった？','未来の神恵内について'));
+ if(p&&has(/神社|いつくしま|厳島|板谷|鳥居/))return reply(p.films[1].description+'\n上映時間は'+p.films[1].length+'だよ。',[film(1),cine]);
+ if(p&&(has(/五十嵐|数の子の話|ニシン漁|漁の話/)||has(/ニシン/)&&has(/話|映画|動画|漁|見たい|映像|昔|聞き/)))return reply(p.films[0].description+'\n上映時間は'+p.films[0].length+'だよ。',[film(0),art]);
+ if(p&&has(/映画|えいが|cinema|シネマ|動画|シアター|映像|上映|聞き書|インタビュー|話を聞/))return reply('いちばん右の映画館では、村の方が語る2本の映像を上映中だよ。\n'+p.films.map(f=>f.title+'（'+f.length+'）').join('\n'),[cine,film(0),film(1)]);
+ if(b&&has(/広報|こうほう|運動会|愛郷|あいきょう|記念誌|村旗/)){
+  const i=has(/広報|こうほう|運動会/)?0:1;return reply('『'+b.books[i].title+'』は全'+b.books[i].pages+'ページ。'+b.books[i].description,[book(i),lib]);
+ }
+ if(b&&has(/図書|としょ|library|ライブラリ|pdf|資料|本を|本が|読め|読みたい|本棚|^本$/))return reply('いちばん左の図書館で、村の広報と記念誌を読めるよ。本棚から表紙を選んでね。',[lib,book(0),book(1)]);
+ if(a&&has(/群来|くき|海が白|白くな|白い海|2024年/))return reply('「群来（くき）」のお話だね。'+a.stories.spawn.slice(2,4).join(''),[tank],pick('ニシンってどんな魚？'));
+ if(a){
+  const alias={salmon:/鮭|シャケ|しゃけ|村の魚/,kelp:/コンブ|こんぶ|昆布/,urchin:/ウニ|うに[はがをのっ]|^うに$|海胆/,octopus:/タコ|たこ|蛸/,crab:/カニ|かに|蟹/,star:/ヒトデ|ひとで/};
+  const id=Object.keys(a.species).find(k=>n.includes(a.species[k].name)||n.includes(a.species[k].kana)||alias[k]?.test(n)) || (previous==='fish'&&has(/大き|サイズ|食べ|えさ|エサ|栄養|どこに|住ん|すんで|何センチ|詳し|くわし/)?lastFish:null);
+  if(id){
+   lastFish=id;const s=a.species[id], tankName=a.tanks.find(r=>r[3].includes(id))?.[0];
+   const info=has(/大き|サイズ|何センチ/)?'大きさの目安　'+s.size:has(/食べ|えさ|エサ|栄養/)?(id==='kelp'?s.food:'食べもの　'+s.food):has(/生息|すんで|住ん|どこに/)?'すみか　'+s.habitat:has(/詳し|くわし/)?s.fact+' '+s.fishery:s.life+' '+s.local;
+   return reply('「'+tankName+'」で'+s.name+'に会えるよ。\n'+info,id==='herring'?[tank,cine]:[tank],pick('大きさは？',id==='kelp'?'どうやって栄養をとるの？':'何を食べるの？'),'fish');
+  }
+  if(has(/水族|アクア|あくありうむ|aquarium|海|川|水槽|生き物|生きもの|魚|さかな|赤石|泳/))return reply('アクアリウムには3つの水槽があるよ。\n神恵内湾ではニシン、古宇川ではサケ、赤石の岩礁ではホッケやミズダコを探してみてね。',[tank],pick('ニシンってどんな魚？','村の魚は何？','ミズダコについて'));
+ }
+ if(has(/こんにちは|こんにちわ|こんばんは|おはよう|やあ|はじめまして|ハロー/))return reply('こんにちは！ ぼくはどらごん太。どこに行ってみたい？',[],start);
+ return menu('その質問にぴったりの答えは見つからなかったよ。「袋澗」「サケ」「1912年」みたいに、展示や生きものの名前、年を聞いてみてね。');
+}
+function bubble(text,mine=false,links=[]){
+ const el=document.createElement('div');el.className='doraMsg'+(mine?' mine':'');el.textContent=text;
+ for(const [name,id,item] of links){
+  if(!museum.facilities.some(f=>f.id===id&&f.state==='open'))continue;
+  const a=document.createElement('a');a.textContent=name;a.href=routeTo(id,item);
+  a.addEventListener('click',()=>panel.close());el.append(a);
+ }
+ log.append(el);return el;
+}
+function choices(list){
+ options.replaceChildren();
+ for(const [key,label] of list){
+  const btn=document.createElement('button');btn.type='button';
+  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[key]+'"/></svg>';
+  btn.append(document.createTextNode(label));btn.addEventListener('click',()=>submit(label));options.append(btn);
+ }
+}
+let busy=false;
+async function submit(text){
+ if(!text||busy)return;
+ busy=true;send.disabled=true;const q=bubble(text,true);options.replaceChildren();
+ try{
+  const [message,links,buttons]=respond(text,await loadGuide());
+  bubble(message,false,links);choices(buttons.length?buttons:[['map','どんな施設があるの？']]);
+ }catch(e){bubble('展示の情報を読み込めなかったよ。もう一度試してみてね。');choices(start)}
+ finally{
+  busy=false;send.disabled=!input.value.trim();
+  while(log.children.length>41)log.children[1].remove();
+  if(panel.open){body.scrollTop=Math.min(body.scrollHeight, q.getBoundingClientRect().top-body.getBoundingClientRect().top+body.scrollTop-10)}
+ }
+}
+function fit(){
+ if(!panel.open)return;
+ const v=window.visualViewport;
+ if(v){panel.style.setProperty('--dv',v.height+'px');panel.style.bottom=(Math.max(0,innerHeight-v.height-v.offsetTop)+Math.max(12,Math.min(34,innerWidth*.0155)))+'px'}
+}
+ask.addEventListener('click',()=>{
+ if(!log.childElementCount){bubble('ようこそ、レキクラへ！\nぼくはどらごん太。今日は何を見たい？');choices(start)}
+ const face=panel.querySelector('[data-face]');if(!face.hasAttribute('src'))face.src=assets[face.dataset.face];
+ loadGuide();panel.showModal();ask.setAttribute('aria-expanded','true');fit();
+});
+$('doraClose').addEventListener('click',()=>panel.close());
+panel.addEventListener('close',()=>ask.setAttribute('aria-expanded','false'));
+panel.addEventListener('click',e=>{if(e.target!==panel)return;const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()});
+input.addEventListener('input',()=>send.disabled=busy||!input.value.trim());
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.isComposing)e.stopPropagation()});
+form.addEventListener('submit',e=>{e.preventDefault();if(!busy&&input.value.trim()){const text=input.value.trim();input.value='';submit(text)}});
+window.visualViewport?.addEventListener('resize',fit);
+window.visualViewport?.addEventListener('scroll',fit);
+window.addEventListener('hashchange',()=>{if(panel.open)panel.close()});
+})();
+
+
+
+document.querySelector('#skip').addEventListener('click',e => { e.preventDefault(); main.focus(); });
+document.querySelector('#home').addEventListener('click',() => { dialog.close(); });
+function status(label) { locationName.textContent = label; document.title = label + '｜レキクラ'; announcer.textContent = label; }
+function homeLink() { return link('エントランスへ',routeTo('entrance'),'action subtle'); }
+function ready() { main.setAttribute('aria-busy','false'); }
+async function render(retryModule = false) {
+  active?.abort(); active = new AbortController();
+  const signal = active.signal, previous = currentId;
+  dialog.close(); currentId = null;
+  main.setAttribute('aria-busy','true');
+  main.replaceChildren(node('p','読み込んでいます…','wait'));
+  if (entered) {
+    window.scrollTo(0,0);
+    main.focus({preventScroll:true});
+  }
+  const route = readRoute(location.hash);
+  let facility;
+  try {
+    if (!museum) {
+      const data = parseMuseum(await request('./data/museum.json',signal));
+      if (signal.aborted) return;
+      museum = data; nav.disabled=false; audio.setEffects(museum.effects);
+      if (museum.brandImage) {
+        const image = new Image(); image.alt = 'レキクラ 神恵内村 歴史とくらしのアーカイブ';
+        image.onload = () => document.querySelector('.brand').replaceChildren(image); image.src=assets[museum.brandImage];
+      }
+    }
+    facility = museum.facilities.find(f => f.id === route?.facility && f.state !== 'hidden');
+    if (!facility || facility.state !== 'open') {
+      audio.move(null);
+      const closed = facility?.state === 'coming-soon';
+      status(closed ? facility.name + '（準備中）' : 'ページが見つかりません');
+      message(main,closed ? facility.name + 'は準備中です' : 'ページが見つかりません',closed ? 'エントランスから、ほかの施設をお楽しみください。' : '施設ナビから行き先を選べます。',[homeLink()]);
+      return;
+    }
+    currentId = facility.id; main.dataset.room = facility.id; audio.move(route.item && facility.id==='cinema' ? null : facility.bgm);
+    status(facility.name);
+    if (!memories.has(facility.id)) memories.set(facility.id,{});
+
+    const needCatalog = facility.id !== 'entrance' || route.item;
+    const [module, catalog] = await Promise.all([
+      RK.room(facility.id,modules,assets),
+      needCatalog && !items ? request('./data/catalog.json',signal).then(data => parseCatalog(data,museum.facilities)) : items
+    ]);
+    if (signal.aborted) return;
+    if (catalog) items=catalog;
+    for(const file of facility.previewImages)previews.delete(file);
+    const stage = node('div',null,'stage');
+    main.replaceChildren(stage);
+    const ctx = {root:stage,previous,facility,museum,items:items || [],route,signal,audio,motion,settings,prefetch,showInfo,remembered:memories.get(facility.id),retry:() => render(true)};
+    if (route.item && !module.handles?.(route)) {
+      const item = items.find(row => row.id === route.item && row.facility === facility.id);
+      if (!item || (item.type !== 'book' && route.page !== 1)) {
+        status('資料が見つかりません');
+        message(stage,'資料が見つかりません','この施設の資料一覧から探せます。',[link(facility.name + 'に戻る',routeTo(facility.id))]);
+        return;
+      }
+      status(item.title); ctx.remembered.item = item.id;
+      audio.effect('open');
+      const display = module.mountItem ?? renderItem;
+      await display({...ctx,item});
+    } else {
+      await module.mount(ctx);
+      if(!signal.aborted&&facility.id==='entrance')appearGuide(signal);
+      if (signal.aborted) return;
+      if (!route.item && previous !== facility.id && entered) audio.effect('enter');
+    }
+    if (signal.aborted) return;
+    if (!entered && facility.id === 'entrance' && motion.enabled) {
+      const doors = node('div',null,'arrival');
+      doors.setAttribute('aria-hidden','true');
+      stage.append(doors);
+      const opening = [-1,1].map(direction => {
+        const door = node('div');
+        doors.append(door);
+        const end = 'translateX(' + (direction * 100) + '%)';
+        door.style.transform = end;
+        return motion.play(door,[{transform:'translateX(0)'},{transform:end}],{duration:670,easing:'cubic-bezier(.52,.06,.23,1)'},signal);
+      });
+      Promise.all(opening).then(() => doors.remove());
+    } else {
+      const from = facility.id === 'entrance' ? {opacity:0} : {opacity:0,transform:'scale(.99)'};
+      void motion.play(stage,[from,{opacity:1,transform:'none'}],{},signal);
+    }
+    entered = true;
+  } catch (error) {
+    if (signal.aborted) return;
+    console.warn('レキクラ',error);
+    status('読み込みエラー');
+    message(main,'読み込めませんでした','通信状態を確認して、もう一度お試しください。',[button('もう一度読み込む',() => render(true)),...(facility?.id === 'entrance' || !museum ? [] : [homeLink()])]);
+  } finally { if (!signal.aborted) ready(); }
+}
+window.addEventListener('hashchange',() => render());
+render();
+
+return {};})();
+
+})();
+</script>
+<script type="text/plain" id="pdfjs-notices">
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+%%Copyright: -----------------------------------------------------------
+%%Copyright: Copyright 1990-2009 Adobe Systems Incorporated.
+%%Copyright: All rights reserved.
+%%Copyright:
+%%Copyright: Redistribution and use in source and binary forms, with or
+%%Copyright: without modification, are permitted provided that the
+%%Copyright: following conditions are met:
+%%Copyright:
+%%Copyright: Redistributions of source code must retain the above
+%%Copyright: copyright notice, this list of conditions and the following
+%%Copyright: disclaimer.
+%%Copyright:
+%%Copyright: Redistributions in binary form must reproduce the above
+%%Copyright: copyright notice, this list of conditions and the following
+%%Copyright: disclaimer in the documentation and/or other materials
+%%Copyright: provided with the distribution. 
+%%Copyright:
+%%Copyright: Neither the name of Adobe Systems Incorporated nor the names
+%%Copyright: of its contributors may be used to endorse or promote
+%%Copyright: products derived from this software without specific prior
+%%Copyright: written permission. 
+%%Copyright:
+%%Copyright: THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND
+%%Copyright: CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+%%Copyright: INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+%%Copyright: MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+%%Copyright: DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR
+%%Copyright: CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+%%Copyright: SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+%%Copyright: NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+%%Copyright: LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+%%Copyright: HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+%%Copyright: CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+%%Copyright: OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+%%Copyright: SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+%%Copyright: -----------------------------------------------------------
+
+// Copyright 2014 PDFium Authors. All rights reserved.
+//
+// Redistribution and use in source and binary forms, with or without
+// modification, are permitted provided that the following conditions are
+// met:
+//
+//    * Redistributions of source code must retain the above copyright
+// notice, this list of conditions and the following disclaimer.
+//    * Redistributions in binary form must reproduce the above
+// copyright notice, this list of conditions and the following disclaimer
+// in the documentation and/or other materials provided with the
+// distribution.
+//    * Neither the name of Google Inc. nor the names of its
+// contributors may be used to endorse or promote products derived from
+// this software without specific prior written permission.
+//
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Digitized data copyright (c) 2010 Google Corporation
+	with Reserved Font Arimo, Tinos and Cousine.
+Copyright (c) 2012 Red Hat, Inc.
+	with Reserved Font Name Liberation.
+
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+
+PREAMBLE The goals of the Open Font License (OFL) are to stimulate
+worldwide development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to provide
+a free and open framework in which fonts may be shared and improved in
+partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves.
+The fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works.  The fonts and derivatives,
+however, cannot be released under any other type of license.  The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+ 
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such.
+This may include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components
+as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting ? in part or in whole ?
+any of the components of the Original Version, by changing formats or
+by porting the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical writer
+or other person who contributed to the Font Software.
+
+
+PERMISSION & CONDITIONS
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,in
+   Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+   redistributed and/or sold with any software, provided that each copy
+   contains the above copyright notice and this license. These can be
+   included either as stand-alone text files, human-readable headers or
+   in the appropriate machine-readable metadata fields within text or
+   binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+   Name(s) unless explicit written permission is granted by the
+   corresponding Copyright Holder. This restriction only applies to the
+   primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+   Software shall not be used to promote, endorse or advertise any
+   Modified Version, except to acknowledge the contribution(s) of the
+   Copyright Holder(s) and the Author(s) or with their explicit written
+   permission.
+
+5) The Font Software, modified or unmodified, in part or in whole, must
+   be distributed entirely under this license, and must not be distributed
+   under any other license. The requirement for fonts to remain under
+   this license does not apply to any document created using the Font
+   Software.
+
+
+ 
+TERMINATION
+This license becomes null and void if any of the above conditions are not met.
+
+ 
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.  IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER
+DEALINGS IN THE FONT SOFTWARE.
+
+</script>
+</body></html>
